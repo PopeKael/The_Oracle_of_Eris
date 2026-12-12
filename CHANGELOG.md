@@ -8,6 +8,7 @@
 - Documented external data transmission and own-key setup; no provider requests are made automatically.
 - Removed the browser API-key setting and migration-clears any previously saved key from browser settings.
 - Updated launcher identity checking and architecture/privacy documentation.
+- Improved Groq authentication diagnostics and changed connection tests to check the model catalog without generating a completion.
 
 ## 0.1.0 — 2026-12-12
 

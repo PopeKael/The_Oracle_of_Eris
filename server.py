@@ -16,8 +16,10 @@ PID_FILE = ROOT / ".oracle-server.pid"
 TOKEN_FILE = ROOT / ".oracle-server.token"
 CONFIG_FILE = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming")) / "Oracle of Eris" / "private" / "groq.json"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_SETTINGS = {"temperature": 0.8, "max_completion_tokens": 1200, "reasoning_effort": "low", "include_reasoning": False}
+USER_AGENT = "TheOracleOfEris/0.2.0 (+https://github.com/PopeKael/The_Oracle_of_Eris)"
 SERVER = None
 
 
@@ -37,9 +39,6 @@ def read_config():
 
 
 def groq_messages(payload):
-    if payload.get("connection_test") is True:
-        return [{"role": "system", "content": "Reply with the exact words: Groq connection is working."},
-                {"role": "user", "content": "Connection test."}]
     name = payload.get("name", "")
     question = payload.get("question", "")
     followup = payload.get("followup", "")
@@ -67,19 +66,13 @@ def groq_request(payload, api_key, opener=urlopen):
     if not api_key:
         raise GatewayError("Groq is not configured. Add your key with configure_groq_key.py, then restart the server.", 409)
     body = {"model": GROQ_MODEL, **GROQ_SETTINGS, "messages": groq_messages(payload)}
-    request = Request(GROQ_URL, data=json.dumps(body).encode("utf-8"), headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}, method="POST")
+    request = Request(GROQ_URL, data=json.dumps(body).encode("utf-8"), headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": USER_AGENT}, method="POST")
     started = monotonic()
     try:
         with opener(request, timeout=60) as response:
             data = json.loads(response.read().decode("utf-8"))
     except HTTPError as error:
-        if error.code in (401, 403):
-            raise GatewayError("Groq rejected the configured key. Check it with configure_groq_key.py.", 502) from None
-        if error.code == 429:
-            raise GatewayError("Groq rate limit or quota reached. Check your Groq account and try later.", 502) from None
-        if error.code >= 500:
-            raise GatewayError("Groq is temporarily unavailable. Try again shortly.", 502) from None
-        raise GatewayError(f"Groq could not accept this request (HTTP {error.code}). Check the model and account settings.", 502) from None
+        raise GatewayError(groq_error_message(error), 502) from None
     except (URLError, TimeoutError, OSError):
         raise GatewayError("Could not reach Groq. Check this computer's internet connection and try again.", 502) from None
     except (UnicodeDecodeError, json.JSONDecodeError):
@@ -100,8 +93,52 @@ def groq_request(payload, api_key, opener=urlopen):
     return {"answer": answer.strip(), "provider": "Groq", "model": GROQ_MODEL, "duration_ms": elapsed, "usage": usage}
 
 
+def groq_error_message(error):
+    """Map provider errors to safe guidance without returning their raw bodies."""
+    details, body = {}, None
+    try:
+        body = json.loads(error.read(8192).decode("utf-8", "replace"))
+        if isinstance(body, dict):
+            nested = body.get("error", {})
+            details = nested if isinstance(nested, dict) else body
+    except (ValueError, OSError):
+        pass
+    code = details.get("code") or (body.get("error_code") if isinstance(body, dict) else None)
+    if error.code == 401:
+        return "Groq returned 401 invalid credentials. Check that the saved key is active and belongs to Groq, or replace it with a fresh key using configure_groq_key.py. The Oracle does not store a second key."
+    if error.code == 403:
+        if code == 1010 or (isinstance(body, dict) and body.get("cloudflare_error") is True):
+            return "Groq's Cloudflare security edge blocked this API client (error 1010). The key was not validated. Contact Groq support or try again later."
+        if code in ("model_permission_blocked_org", "model_permission_blocked_project"):
+            return "Groq accepted the key but this model is blocked by organization or project permissions. Enable openai/gpt-oss-120b in the Groq project limits."
+        return "Groq returned 403 Forbidden. This is an access-permission response, not proof that the key is invalid. Check Groq project access and model permissions."
+    if error.code == 429:
+        return "Groq rate limit or quota reached. Check your Groq account and try later."
+    if error.code >= 500:
+        return "Groq is temporarily unavailable. Try again shortly."
+    return f"Groq could not accept this request (HTTP {error.code}). Check the model and account settings."
+
+
 def test_groq(api_key, opener=urlopen):
-    return groq_request({"connection_test": True}, api_key, opener)
+    """Check key and model access through the models catalog; generate no completion."""
+    if not api_key:
+        raise GatewayError("Groq is not configured. Add your key with configure_groq_key.py, then restart the server.", 409)
+    request = Request(GROQ_MODELS_URL, headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json", "User-Agent": USER_AGENT})
+    started = monotonic()
+    try:
+        with opener(request, timeout=15) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except HTTPError as error:
+        raise GatewayError(groq_error_message(error), 502) from None
+    except (URLError, TimeoutError, OSError):
+        raise GatewayError("Could not reach Groq. Check this computer's internet connection and try again.", 502) from None
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise GatewayError("Groq returned a response the Oracle could not read.", 502) from None
+    if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+        raise GatewayError("Groq returned a model list the Oracle could not read.", 502)
+    available = any(isinstance(item, dict) and item.get("id") == GROQ_MODEL for item in data["data"])
+    return {"provider": "Groq", "model": GROQ_MODEL, "duration_ms": round((monotonic() - started) * 1000),
+            "usage": None, "model_available": available}
 
 
 class Handler(SimpleHTTPRequestHandler):

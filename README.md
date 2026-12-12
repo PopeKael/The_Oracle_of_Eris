@@ -19,7 +19,7 @@ Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 
 1. Create an API key in your own Groq account. Usage and any charges are governed by your account and Groq's current terms.
 2. From this project folder, run `python configure_groq_key.py` in PowerShell or Command Prompt. The key prompt hides typed characters. The script writes the key to `%APPDATA%\Oracle of Eris\private\groq.json`, outside the web-served project and Git repository. It does not print the key.
 3. Restart **Start Oracle.bat** so the server rereads the configuration. Open Settings; Groq should show as configured and the external option will become available.
-4. Select **External AI · Groq** to enable it for readings. Use **Test Groq connection** only when you intend to send a brief test request; that request may consume API quota. The app never tests automatically.
+4. Select **External AI · Groq** to enable it for readings. **Test Groq connection** checks authentication and model availability using Groq's model catalog; it does not generate a completion. The app never tests automatically.
 
 To remove the key, stop the Oracle server and delete `%APPDATA%\Oracle of Eris\private\groq.json`. You can run the setup script again to replace it. Do not paste the key into chat, project files, command-line arguments or browser settings. Keep Windows account access protected.
 

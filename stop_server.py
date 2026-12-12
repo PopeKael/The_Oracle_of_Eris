@@ -45,10 +45,7 @@ while monotonic() < deadline:
         print("A different or unidentified service answered; no process was terminated.")
         raise SystemExit(1)
     except (URLError, TimeoutError, OSError):
-        if TOKEN_FILE.exists() and TOKEN_FILE.read_text(encoding="ascii").strip() == token:
-            TOKEN_FILE.unlink()
-        if PID_FILE.exists() and PID_FILE.read_text(encoding="ascii").strip() == pid:
-            PID_FILE.unlink()
+        # The server owns cleanup of its markers; shutdown may race their removal.
         print(f"Stopped Oracle process {pid} through its authenticated loopback control.")
         raise SystemExit(0)
     sleep(0.15)

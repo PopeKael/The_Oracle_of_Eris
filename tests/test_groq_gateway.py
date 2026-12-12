@@ -1,5 +1,7 @@
 """Mock-only checks for the Groq gateway; these tests never contact Groq."""
 import json
+import io
+import tempfile
 import sys
 import unittest
 from io import BytesIO
@@ -9,6 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import server
+import configure_groq_key
 
 
 def payload():
@@ -32,6 +35,15 @@ class FakeResponse:
 
 
 class GroqGatewayTests(unittest.TestCase):
+    def test_key_setup_replaces_one_private_config_without_echoing_key(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as temporary:
+            target = Path(temporary) / "private" / "groq.json"
+            with patch.object(configure_groq_key, "config_path", return_value=target), patch.object(configure_groq_key, "getpass", return_value="gsk_simulated_only"), patch("sys.stdout", new_callable=io.StringIO) as output:
+                configure_groq_key.main()
+            self.assertEqual(json.loads(target.read_text())["api_key"], "gsk_simulated_only")
+            self.assertNotIn("gsk_simulated_only", output.getvalue())
+            self.assertTrue(target.is_relative_to(Path(temporary)))
+
     def test_configuration_is_server_side_and_status_exposes_only_presence(self):
         with patch.object(server, "CONFIG_FILE") as path:
             path.read_text.return_value = '{"api_key":"secret-never-return"}'
@@ -46,6 +58,7 @@ class GroqGatewayTests(unittest.TestCase):
         def opener(request, timeout):
             self.assertEqual(request.full_url, server.GROQ_URL)
             self.assertEqual(request.get_header("Authorization"), "Bearer simulated-secret")
+            self.assertEqual(request.get_header("User-agent"), server.USER_AGENT)
             self.assertEqual(timeout, 60)
             body = json.loads(request.data)
             self.assertEqual(body["model"], "openai/gpt-oss-120b")
@@ -66,17 +79,46 @@ class GroqGatewayTests(unittest.TestCase):
             server.groq_request(payload(), "", forbidden)
         self.assertEqual(error.exception.status, 409)
 
-    def test_connection_test_is_a_small_simulated_chat_request(self):
-        fake = FakeResponse({"choices": [{"message": {"content": "Groq connection is working."}}], "usage": {"total_tokens": 9}})
+    def test_connection_test_checks_model_catalog_without_completion(self):
+        fake = FakeResponse({"object": "list", "data": [{"id": "openai/gpt-oss-120b"}]})
         def opener(request, timeout):
-            body = json.loads(request.data)
-            self.assertEqual(body["model"], "openai/gpt-oss-120b")
-            self.assertEqual(body["messages"][1]["content"], "Connection test.")
-            self.assertNotIn("Cards:", json.dumps(body["messages"]))
+            self.assertEqual(request.full_url, server.GROQ_MODELS_URL)
+            self.assertEqual(request.get_method(), "GET")
+            self.assertEqual(request.get_header("Authorization"), "Bearer simulated-secret")
+            self.assertEqual(request.get_header("User-agent"), server.USER_AGENT)
+            self.assertEqual(timeout, 15)
             return fake
         result = server.test_groq("simulated-secret", opener)
-        self.assertEqual(result["answer"], "Groq connection is working.")
-        self.assertEqual(result["usage"]["total_tokens"], 9)
+        self.assertTrue(result["model_available"])
+        self.assertIsNone(result["usage"])
+        self.assertGreaterEqual(result["duration_ms"], 0)
+
+    def test_connection_test_reports_when_model_is_not_listed(self):
+        result = server.test_groq("simulated-secret", lambda request, timeout: FakeResponse({"data": [{"id": "some-other-model"}]}))
+        self.assertFalse(result["model_available"])
+        self.assertIsNone(result["usage"])
+
+    def test_connection_test_does_not_contact_provider_without_key(self):
+        with self.assertRaisesRegex(server.GatewayError, "not configured"):
+            server.test_groq("", lambda *args, **kwargs: self.fail("catalog must not be requested without a key"))
+
+    def test_401_and_cloudflare_403_have_distinct_safe_explanations(self):
+        error_body = b'{"error":{"code":"invalid_api_key","message":"secret must not be shown"}}'
+        invalid_key = HTTPError(server.GROQ_MODELS_URL, 401, "unauthorized", {}, BytesIO(error_body))
+        message = server.groq_error_message(invalid_key)
+        self.assertIn("401 invalid credentials", message)
+        self.assertNotIn("secret must not be shown", message)
+
+        with self.assertRaisesRegex(server.GatewayError, "401 invalid credentials"):
+            server.test_groq("simulated-secret", lambda *args, **kwargs: (_ for _ in ()).throw(HTTPError(server.GROQ_MODELS_URL, 401, "unauthorized", {}, BytesIO(error_body))))
+
+        cloudflare = HTTPError(server.GROQ_MODELS_URL, 403, "forbidden", {}, BytesIO(b'{"cloudflare_error":true,"error_code":1010}'))
+        message = server.groq_error_message(cloudflare)
+        self.assertIn("Cloudflare", message)
+        self.assertNotIn("secret", message)
+
+        permissions = HTTPError(server.GROQ_URL, 403, "forbidden", {}, BytesIO(b'{"error":{"type":"permissions_error","code":"model_permission_blocked_org"}}'))
+        self.assertIn("accepted the key", server.groq_error_message(permissions))
 
     def test_provider_failures_are_readable_and_do_not_include_response_body(self):
         def unavailable(request, timeout):
