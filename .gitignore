@@ -1,0 +1,39 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.local.json
+local-settings.json
+settings.local.json
+*.secret
+*.token
+
+# Private readings and context
+/readings/
+/private/
+*.reading.json
+*.reading.md
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Build output and temporary files
+node_modules/
+/dist/
+/build/
+*.log
+*.tmp
+*.temp
+.oracle-server.pid
+.oracle-server.token
+~$*
+.DS_Store
+Thumbs.db
