@@ -12,6 +12,8 @@
 
 ## Unreleased
 
+- Show the selected managed model's resident context and clarify that residency does not guarantee admission readiness. Explain local admission failures concisely in the reading and retain classified Host details under Behind the Veil.
+- Display the runtime context for warm models and document how Ariadne Host admission governs managed inference. Oracle does not calibrate or transition models automatically.
 - Added Ariadne lifecycle navigation, ownership-aware Start/Stop/Restart behavior, managed-reading cancellation before shutdown, and resilient integrated settings access.
 - Added Ariadne Workshop integration support: Ariadne-managed installed-model selection, protected local interpretation and cancellation, while preserving standalone operation and the Oracle-owned explicit Groq gateway.
 
