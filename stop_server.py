@@ -21,7 +21,7 @@ request = Request(URL, data=b"", method="POST", headers={"X-Oracle-Shutdown-Toke
 shutdown_confirmed = False
 try:
     with OPENER.open(request, timeout=3) as response:
-        if response.status != 202 or response.headers.get("X-Oracle-Of-Eris") != "0.2.0":
+        if response.status != 202 or response.headers.get("X-Oracle-Of-Eris") != "0.3.0":
             raise RuntimeError("The response did not identify the Oracle server; nothing else was stopped.")
         shutdown_confirmed = True
 except HTTPError as error:
@@ -36,7 +36,7 @@ deadline = monotonic() + 5
 while monotonic() < deadline:
     try:
         with OPENER.open(probe_url, timeout=0.7) as response:
-            if response.headers.get("X-Oracle-Of-Eris") != "0.2.0":
+            if response.headers.get("X-Oracle-Of-Eris") != "0.3.0":
                 print("A different or unidentified service answered; no process was terminated.")
                 raise SystemExit(1)
     except SystemExit:

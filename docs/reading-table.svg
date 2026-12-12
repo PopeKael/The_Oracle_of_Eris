@@ -1,0 +1,29 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1080" height="242" viewBox="0 0 1080 242" role="img" aria-labelledby="title">
+  <title id="title">The Oracle of Eris, three cards beneath the stars</title>
+  <defs>
+    <radialGradient id="room" r=".65"><stop stop-color="#603127"/><stop offset=".6" stop-color="#2d1519"/><stop offset="1" stop-color="#110c10"/></radialGradient>
+    <linearGradient id="gold" x2=".5" y2="1"><stop stop-color="#ffe9a9"/><stop offset=".54" stop-color="#cfa152"/><stop offset="1" stop-color="#97592c"/></linearGradient>
+    <pattern id="silk" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="7" height="7" fill="#351821"/><path d="M0 0V7" stroke="#4b2630" stroke-width="1.5"/></pattern>
+    <path id="star" d="M0-12 2-2 9 0 2 2 0 12-2 2-9 0-2-2Z" fill="url(#gold)"/>
+    <g id="card">
+      <rect x="-53" y="-90" width="106" height="189" rx="9" fill="#110a12" opacity=".75"/>
+      <rect x="-53" y="-94" width="106" height="188" rx="9" fill="url(#silk)" stroke="url(#gold)" stroke-width="2.6"/>
+      <rect x="-47" y="-88" width="94" height="176" rx="5" fill="none" stroke="#c09255"/>
+      <path d="M4-77a8 8 0 1 0 0 14 9 9 0 0 1 0-14Z" fill="#efce83"/>
+      <g stroke="#cfad70" fill="none"><circle r="29" opacity=".55"/><circle r="24" stroke-dasharray="1 4"/><path d="M-20-20 20 20M-20 20 20-20M-34 0H34M0-43V43"/></g>
+      <use xlink:href="#star" transform="scale(1.7 2.6)"/>
+      <circle cy="70" r="6" fill="none" stroke="#edc983"/><circle cy="70" r="10" stroke="#edc983" fill="none" stroke-dasharray="1 3"/>
+    </g>
+  </defs>
+  <rect width="1080" height="242" rx="15" fill="url(#room)"/>
+  <g fill="none" stroke="#c89557" opacity=".45">
+    <ellipse cx="540" cy="123" rx="461" ry="98"/>
+    <ellipse cx="540" cy="123" rx="442" ry="91" stroke-dasharray="1 6"/>
+    <path d="M12 121H300M780 121H1068M351 73H729M351 169H729"/>
+  </g>
+  <use xlink:href="#star" x="79" y="121"/><use xlink:href="#star" x="1001" y="121"/>
+  <use xlink:href="#star" x="283" y="121"/><use xlink:href="#star" x="797" y="121"/>
+  <use xlink:href="#star" transform="translate(201 78) scale(.55)"/><use xlink:href="#star" transform="translate(879 164) scale(.55)"/>
+  <use xlink:href="#star" transform="translate(237 176) scale(.42)"/><use xlink:href="#star" transform="translate(843 66) scale(.42)"/>
+  <use xlink:href="#card" transform="translate(399 125) rotate(-10)"/><use xlink:href="#card" transform="translate(681 125) rotate(10)"/><use xlink:href="#card" transform="translate(540 113)"/>
+</svg>

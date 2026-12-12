@@ -12,6 +12,9 @@
 
 ## Unreleased
 
+- Added a standalone quick start, a user guide, project credits and community support links. Removed machine-specific examples from current documentation and test fixtures.
+- Corrected both version checks in the standalone stop helper so a successful 0.3.0 shutdown is recognised.
+
 - Enlarged the reading chamber and card layouts, prepared cards for portrait 9:16 artwork, improved text contrast and responsive sizing, and added keyboard-accessible card choices.
 - Added a persistent interpreter panel that distinguishes selected and actual providers, configured-but-untested services, installed and resident Ariadne models, active inference and Offline fallback without preloading or probing providers.
 - Kept the visitor's optional name and original question visible through the full reading and added focused status/layout regression coverage.

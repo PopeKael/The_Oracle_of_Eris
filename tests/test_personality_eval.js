@@ -35,7 +35,7 @@ function fixture({ models, readResponse = () => ({ ok: true, answer: 'MOCK_OUTPU
     return { ok: status >= 200 && status < 300, status, text: async () => JSON.stringify(body) };
   };
   const context = {
-    AbortSignal, URL, location: { href: 'https://ariadne.dia.net.au/workspaces/oracle-of-eris/tests/eris_personality_eval.html?ariadne=1' },
+    AbortSignal, URL, location: { href: 'https://ariadne.example.org/workspaces/oracle-of-eris/tests/eris_personality_eval.html?ariadne=1' },
     crypto: { randomUUID: () => webcrypto.randomUUID() }, fetch, document, window: {},
   };
   vm.runInNewContext(cardSource, context);

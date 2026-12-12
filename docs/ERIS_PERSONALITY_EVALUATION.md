@@ -58,7 +58,7 @@ Do **not** score by word count, paragraph count, presence of every card or influ
 
 ## Technical checks and route
 
-Open `https://ariadne.dia.net.au/workspaces/oracle-of-eris/tests/eris_personality_eval.html?ariadne=1`. The page checks Ariadne's installed compatible chat models and residency, then enables the evaluation when it can select a compatible resident model or the requested installed Qwen model. It does not load, unload or calibrate a model, call Groq or another external provider, call Ollama directly, persist outputs or alter production card selection.
+On your own Ariadne installation, open `/workspaces/oracle-of-eris/tests/eris_personality_eval.html?ariadne=1`. The page checks Ariadne's installed compatible chat models and residency, then enables the evaluation when it can select a compatible resident model or the requested installed Qwen model. It does not load, unload or calibrate a model, call Groq or another external provider, call Ollama directly, persist outputs or alter production card selection.
 
 For each response, record the actual model, narrative style, emphasis, seed, elapsed time, completion status and token usage shown by Ariadne. Require all requests to complete. If Ariadne rejects admission, preserve and investigate its full technical diagnostic; do not bypass admission. Keep the three Pope Kael readings in the human review only, not in Git, docs, logs or fixture files.
 

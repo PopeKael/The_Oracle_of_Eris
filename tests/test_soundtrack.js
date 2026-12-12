@@ -32,7 +32,7 @@ function harness({ storage = new Map(), blockedPlays = 0 } = {}) {
   const documentListeners = new Map(), windowListeners = new Map(), frames = new Map();
   let frameId = 0, now = 0;
   const document = {
-    baseURI: 'https://ariadne.dia.net.au/workspaces/oracle-of-eris/',
+    baseURI: 'https://ariadne.example.org/workspaces/oracle-of-eris/',
     querySelector(selector) { if (!elements.has(selector)) elements.set(selector, new FakeElement()); return elements.get(selector); },
     addEventListener(type, handler) { (documentListeners.get(type) || documentListeners.set(type, new Set()).get(type)).add(handler); },
     removeEventListener(type, handler) { documentListeners.get(type)?.delete(handler); },
@@ -69,7 +69,7 @@ function harness({ storage = new Map(), blockedPlays = 0 } = {}) {
 test('starts one looping MP3 instance on entry and ignores repeated activation events', async () => {
   const app = harness(); await app.settle();
   const audio = [...app.elements.values()];
-  assert.equal(app.audio.src, 'https://ariadne.dia.net.au/workspaces/oracle-of-eris/assets/audio/behind-the-veil.mp3');
+  assert.equal(app.audio.src, 'https://ariadne.example.org/workspaces/oracle-of-eris/assets/audio/behind-the-veil.mp3');
   assert.equal(app.audio.loop, true);
   assert.equal(app.audio.playCalls, 1);
   assert.equal(app.elements.get('#musicVolume').value, '30');
