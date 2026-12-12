@@ -22,7 +22,7 @@ The browser records reading, shuffle, cut, selection and reveal timing only in p
 
 After a reading, the collapsed **Behind the Veil** panel shows the arithmetic, detected coincidences, selected narrative influence and actual interpreter metadata. It never includes credentials or private model reasoning.
 
-For local personality development, see [the evaluation criteria](docs/ERIS_PERSONALITY_EVALUATION.md). Its fixture page under `tests/` uses only Ariadne's secure, same-origin managed route and requires a compatible model already resident; it never calls Groq or changes the production card draw.
+For local personality development, see [the evaluation guide](docs/ERIS_PERSONALITY_EVALUATION.md). Its fixture page under `tests/` uses only Ariadne's secure, same-origin managed route and requires a compatible model already resident; it never calls Groq or changes the production card draw. Phase 1.4 gives Eris room for natural pacing, first-person character, traditional symbolism and apt Chaos Engine coincidences without prescribing a reading length or requiring every influence. Technical completion and creative acceptance are recorded separately. The local fixture includes a fixed three-reading Pope Kael comparison; review its full responses manually in [the evaluation guide](docs/ERIS_PERSONALITY_EVALUATION.md).
 
 ## Configure your own Groq key
 

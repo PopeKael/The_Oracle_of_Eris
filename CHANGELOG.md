@@ -12,6 +12,9 @@
 
 ## Unreleased
 
+- Rebalanced the five Eris prompts for an active, distinctive voice, natural pacing, traditional tarot symbolism and optional creative use of supplied Chaos Engine influences; retained boundaries around certainty, visitor autonomy and artwork claims.
+- Added a fixed Pope Kael three-style managed-local comparison and revised the evaluation guide to distinguish technical validation from human creative acceptance.
+
 - Rebuilt the five compact Eris prompts around an original, emotionally responsive voice, connected tarot narratives, accurate use of supplied influences and follow-up continuity; removed reusable sample answers that encouraged imitation.
 - Added a separate comprehensive personality reference and a secure-origin local evaluation fixture with the established Jim spread, influence variation and seven visitor situations.
 - Show the selected managed model's resident context and clarify that residency does not guarantee admission readiness. Explain local admission failures concisely in the reading and retain classified Host details under Behind the Veil.

@@ -64,3 +64,24 @@ test('numerology does not call minor ranks a Major Arcana coincidence', () => {
   const matches = chaos.coincidences(name, [{ name: 'Five of Cups', arcana: 'Minor', number: 5, suit: 'Cups', orientation: 'upright' }], {});
   assert.equal(matches.some(item => item.kind === 'direct name/card'), false);
 });
+
+test("Pope Kael fixture matches the engine supplied numerical observations", () => {
+  const name = chaos.nameNumerology('Pope Kael');
+  assert.equal(name.total, 81);
+  assert.equal(name.reduced, 9);
+  assert.equal(name.reversed, 18);
+  const law = chaos.lawOfFives(name.total);
+  assert.equal(law.effort, 5);
+  assert.equal(law.attempts.length, 5);
+  assert.equal(law.relationship.method, 'divine intervention');
+  const cards = [
+    { name: 'Six of Swords', arcana: 'Minor', number: 6, suit: 'Swords', orientation: 'reversed' },
+    { name: 'The World', arcana: 'Major', number: 21, suit: '', orientation: 'reversed' },
+    { name: 'The Emperor', arcana: 'Major', number: 4, suit: '', orientation: 'upright' }
+  ];
+  assert.deepEqual(Array.from(chaos.coincidences(name, cards, {})), []);
+  const styles = ['measured', 'wry', 'mischievous', 'philosophical', 'tender'];
+  assert.equal(styles[1408143300 % 5], 'measured');
+  assert.equal(styles[1408143302 % 5], 'mischievous');
+  assert.equal(styles[1408143303 % 5], 'philosophical');
+});

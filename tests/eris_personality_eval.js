@@ -1,6 +1,6 @@
 (() => {
   const $ = (selector) => document.querySelector(selector);
-  const status = $('#status'), baselineButton = $('#baseline'), suiteButton = $('#suite'), resultsNode = $('#results');
+  const status = $('#status'), baselineButton = $('#baseline'), suiteButton = $('#suite'), primaryButton = $('#primary'), resultsNode = $('#results');
   const labels = ['PAST', 'PRESENT', 'FUTURE'];
   const modelCatalogueUrl = new URL('../../../api/oracle/models', location.href).pathname;
   const readingUrl = new URL('../../../api/oracle/read', location.href).pathname;
@@ -15,6 +15,14 @@
   };
   const spread = (entries) => entries.map(([name, orientation], index) => ({ ...card(name, orientation), position: labels[index] }));
   const jimCards = spread([['Two of Cups', 'upright'], ['Two of Swords', 'reversed'], ['The Devil', 'reversed']]);
+  const popeName = 'Pope Kael';
+  const popeQuestion = 'I have spent much of my life building systems to bring order to chaos, yet increasingly I find myself enjoying the chaos. Have I been approaching this whole business from the wrong direction?';
+  const popeCards = spread([['Six of Swords', 'reversed'], ['The World', 'reversed'], ['The Emperor', 'upright']]);
+  const popeVariants = [
+    { id: 'Pope Kael · A · measured', style: 'measured', seed: 1408143300 },
+    { id: 'Pope Kael · B · mischievous', style: 'mischievous', seed: 1408143302 },
+    { id: 'Pope Kael · C · philosophical', style: 'philosophical', seed: 1408143303 },
+  ];
 
   const scenarios = [
     { id: 'creative-frustration', name: 'Mara', question: 'I have ideas but every attempt feels lifeless. How do I begin again?', cards: spread([['Ace of Wands', 'reversed'], ['Eight of Pentacles', 'upright'], ['The Star', 'upright']]) },
@@ -92,7 +100,27 @@
     finally { disable(false); }
   }
 
-  function disable(disabled) { baselineButton.disabled = disabled || !model; suiteButton.disabled = disabled || !model; }
+  async function runPopeComparison() {
+    resultsNode.replaceChildren(); runNumber = 0; disable(true);
+    try {
+      const name = window.ChaosEngine.nameNumerology(popeName), lawOfFives = window.ChaosEngine.lawOfFives(name.total);
+      const coincidences = window.ChaosEngine.coincidences(name, popeCards, {});
+      if (name.total !== 81 || name.reduced !== 9 || name.reversed !== 18) throw new Error('Pope Kael name arithmetic does not match the fixed fixture.');
+      if (lawOfFives.effort !== 5 || lawOfFives.attempts.length !== 5 || lawOfFives.relationship.method !== 'divine intervention') throw new Error('Pope Kael Law of Fives result does not match the fixed fixture.');
+      if (coincidences.length) throw new Error('The fixed Pope Kael spread unexpectedly has a detected coincidence.');
+      const symbolic = { name, lawOfFives, coincidences };
+      const styles = ['measured', 'wry', 'mischievous', 'philosophical', 'tender'];
+      for (const variant of popeVariants) {
+        if (styles[variant.seed % styles.length] !== variant.style || variant.seed < 0 || variant.seed > 0x7fffffff) throw new Error(`${variant.id}: invalid seed/style pairing.`);
+        const influences = { seed: variant.seed, style: variant.style, emphasis: (variant.seed >>> 8) % 4, symbolic };
+        await read({ id: variant.id, name: popeName, question: popeQuestion, cards: popeCards, influences });
+      }
+      status.textContent = `Pope Kael comparison complete through Ariadne-managed ${model}. Three readings used the same draw and fresh contexts; no external inference was used.`;
+    } catch (error) { status.textContent = error.message || 'Pope Kael comparison stopped after a failed or incomplete request.'; }
+    finally { disable(false); }
+  }
+
+  function disable(disabled) { baselineButton.disabled = disabled || !model; suiteButton.disabled = disabled || !model; primaryButton.disabled = disabled || !model; }
   async function init() {
     try {
       const response = await fetch(modelCatalogueUrl, { cache: 'no-store' }), catalogue = await response.json();
@@ -108,5 +136,6 @@
 
   baselineButton.addEventListener('click', runBaseline);
   suiteButton.addEventListener('click', runSuite);
+  primaryButton.addEventListener('click', runPopeComparison);
   void init();
 })();
