@@ -21,3 +21,13 @@ The app shuffles a copy of the complete deck with unbiased bounded cryptographic
 ## Extension points
 
 Name systems are selected through the numerology descriptor in `chaos-engine.js`; new mappings should explicitly define supported characters rather than silently extending English ordinal values. Prompt modules remain provider-independent. Future spreads can provide their own labels and count while keeping card choice local.
+
+## Ariadne Workshop integration
+
+When served from Ariadne Workshop, the `?ariadne=1` launch marker enables an additional **Ariadne-managed local AI** mode. That mode hides standalone direct-endpoint Local AI and requests an installed compatible model from Ariadne's catalogue. The resident model is identified and preferred when available; the Oracle never downloads a model or changes Ariadne's default chat route. Each reading is sent to Ariadne's narrowly scoped `/api/oracle/read` adapter, which reads these same prompt files, checks Ollama capabilities, requests `think: false` when supported, and holds Ariadne's Rust Host inference lease around generation. The existing Rust Host admission rules remain authoritative for GPU ownership and model residency.
+
+The Oracle's workspace-relative `/api/...` requests continue to reach its own server through Ariadne's loopback workspace proxy. Managed local interpretation uses Ariadne's same-origin API. Explicit Groq mode still reaches this project's own server-side gateway through the proxy; its private key remains in `%APPDATA%\Oracle of Eris\private\groq.json` and is not exposed to Ariadne. Offline remains available in both modes. A failed local request falls back to Offline, never to Groq.
+
+An in-progress managed reading can be cancelled from the page. The cancellation request closes the Ollama connection; the inference-lease context releases the Host lease on completion, cancellation or timeout. Ollama's `done` and `done_reason` fields are used to report responses stopped at the output limit as incomplete. Reading data remains in the current browser session and is not written to Ariadne chat, the Knowledge Vault or a persistent history.
+
+Ariadne verifies this project's semantic-version identity header, page title and `/api/status` contract before reuse. It launches this repository in place and never copies its source. To pick up a future independent Oracle release, update this repository normally, stop the currently managed server, then launch it again from Workshop. Keep those identity and status fields stable, or coordinate a small adapter update in Ariadne.

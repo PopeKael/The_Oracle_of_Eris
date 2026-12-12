@@ -45,3 +45,11 @@ External readings transmit the supplied question, optional name, follow-up conte
 ## Privacy
 
 Names, questions and readings are not saved by the app. Mode and local endpoint preferences are stored in browser local storage; API credentials are not. The server suppresses request logging and never returns the key. External providers receive the supplied reading, bounded conversation and derived symbolic influences, but no raw behavioural timing. Google Fonts are an optional external font resource; installed serif fonts are used if they are unavailable.
+
+## Ariadne Workshop
+
+The Oracle can run independently as described above or be launched as a managed Workshop application from Ariadne. In Workshop, choose **Ariadne-managed local AI** to use a compatible installed model through Ariadne's normal Rust Host admission and GPU controls. The resident model is preferred; no model is downloaded and Ariadne's default chat model is not changed. The standalone custom Local AI endpoint is unavailable while integrated.
+
+Offline remains the default. The Oracle's own Groq option is still available only after you explicitly select it; it uses the Oracle server and the same private Groq key described above. Ariadne does not receive that key. A local answer can be cancelled, and responses stopped at the model output limit are labelled incomplete. Readings remain in the browser session and are not added to Ariadne chat or the Knowledge Vault.
+
+To update the Workshop copy, update this independent repository in place, stop the managed Oracle instance, then launch it again from Ariadne Workshop. Ariadne does not maintain a duplicate source copy or require a Docker deployment. Installation discovery can be configured with Ariadne's `ARIADNE_ORACLE_ROOT` setting.
