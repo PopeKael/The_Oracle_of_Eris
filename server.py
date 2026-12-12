@@ -19,7 +19,7 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_SETTINGS = {"temperature": 0.8, "max_completion_tokens": 1200, "reasoning_effort": "low", "include_reasoning": False}
-USER_AGENT = "TheOracleOfEris/0.2.0 (+https://github.com/PopeKael/The_Oracle_of_Eris)"
+USER_AGENT = "TheOracleOfEris/0.3.0 (+https://github.com/PopeKael/The_Oracle_of_Eris)"
 SERVER = None
 
 
@@ -41,31 +41,48 @@ def read_config():
 def groq_messages(payload):
     name = payload.get("name", "")
     question = payload.get("question", "")
-    followup = payload.get("followup", "")
     history = payload.get("history", [])
     cards = payload.get("cards", [])
+    influences = payload.get("influences", {})
     if not isinstance(cards, list) or len(cards) != 3:
         raise GatewayError("The reading needs exactly three locally drawn cards.", 400)
-    for value in (name, question, followup):
+    for value in (name, question):
         if not isinstance(value, str) or len(value) > 2000:
             raise GatewayError("One of the reading fields is invalid or too long.", 400)
-    if not isinstance(history, list) or len(history) > 10 or not all(isinstance(item, str) and len(item) <= 2000 for item in history):
-        raise GatewayError("The follow-up context is invalid or too long.", 400)
+    if not isinstance(history, list) or len(history) > 10:
+        raise GatewayError("The conversation history is invalid or too long.", 400)
+    normalized = []
+    legacy_history = []
+    for item in history:
+        if isinstance(item, str) and len(item) <= 2000:  # compatibility for the 0.2 client
+            legacy_history.append(item)
+        elif isinstance(item, dict) and item.get("role") in ("user", "assistant") and isinstance(item.get("content"), str) and len(item["content"]) <= 6000:
+            normalized.append({"role": item["role"], "content": item["content"]})
+        else:
+            raise GatewayError("The conversation history is invalid or too long.", 400)
     if not all(isinstance(card, dict) and all(isinstance(card.get(k, ""), str) for k in ("position", "name", "orientation", "keywords", "meaning")) for card in cards):
         raise GatewayError("The supplied card details are invalid.", 400)
-    instructions_path = ROOT / "prompts" / "eris-interpretation.md"
-    personality_path = ROOT / "prompts" / "eris-personality.md"
-    system = personality_path.read_text(encoding="utf-8") + "\n\n" + instructions_path.read_text(encoding="utf-8")
-    content = (f"Querent: {name or 'anonymous'}\nQuestion: {question or 'general reading'}\n"
-               f"Earlier follow-up context: {' | '.join(history) or 'none'}\n"
-               f"Clarification question: {followup or 'none'}\nCards drawn locally: {json.dumps(cards, ensure_ascii=False)}")
-    return [{"role": "system", "content": system}, {"role": "user", "content": content}]
+    prompt_names = ("eris-identity.md", "eris-personality.md", "eris-interpretation.md", "eris-conversation.md", "eris-examples.md")
+    system = "\n\n".join((ROOT / "prompts" / filename).read_text(encoding="utf-8") for filename in prompt_names)
+    if legacy_history or not normalized:
+        content = (f"Original visitor name: {name or 'anonymous'}\nOriginal question: {question or 'general reading'}\n"
+                   f"Cards drawn locally (immutable): {json.dumps(cards, ensure_ascii=False)}\n"
+                   f"Earlier follow-up context: {' | '.join(legacy_history) or 'none'}\n"
+                   f"Derived symbolic influences: {json.dumps(influences, ensure_ascii=False)}\nTiming values remain private.")
+        normalized.append({"role": "user", "content": content})
+    # The browser sends only the derived influence object; raw timing never leaves it.
+    if not isinstance(influences, dict) or len(json.dumps(influences)) > 6000:
+        raise GatewayError("The symbolic influences are invalid or too long.", 400)
+    return [{"role": "system", "content": system}, *normalized]
 
 
 def groq_request(payload, api_key, opener=urlopen):
     if not api_key:
         raise GatewayError("Groq is not configured. Add your key with configure_groq_key.py, then restart the server.", 409)
     body = {"model": GROQ_MODEL, **GROQ_SETTINGS, "messages": groq_messages(payload)}
+    seed = payload.get("influences", {}).get("seed") if isinstance(payload.get("influences"), dict) else None
+    if isinstance(seed, int) and 0 <= seed <= 0x7fffffff:
+        body["seed"] = seed
     request = Request(GROQ_URL, data=json.dumps(body).encode("utf-8"), headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": USER_AGENT}, method="POST")
     started = monotonic()
     try:
@@ -151,7 +168,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Oracle-Of-Eris", "0.2.0")
+        self.send_header("X-Oracle-Of-Eris", "0.3.0")
         super().end_headers()
 
     def send_json(self, status, value):
@@ -165,7 +182,7 @@ class Handler(SimpleHTTPRequestHandler):
     def read_json(self):
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length < 1 or length > 20000:
+            if length < 1 or length > 70000:
                 raise ValueError
             value = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(value, dict):

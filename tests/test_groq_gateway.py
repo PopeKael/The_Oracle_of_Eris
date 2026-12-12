@@ -35,11 +35,11 @@ class FakeResponse:
 
 
 class GroqGatewayTests(unittest.TestCase):
-    def test_key_setup_replaces_one_private_config_without_echoing_key(self):
+    def test_key_save_writes_one_private_config_without_echoing_key(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as temporary:
             target = Path(temporary) / "private" / "groq.json"
-            with patch.object(configure_groq_key, "config_path", return_value=target), patch.object(configure_groq_key, "getpass", return_value="gsk_simulated_only"), patch("sys.stdout", new_callable=io.StringIO) as output:
-                configure_groq_key.main()
+            with patch.object(configure_groq_key, "config_path", return_value=target), patch("sys.stdout", new_callable=io.StringIO) as output:
+                configure_groq_key.save_key("gsk_simulated_only")
             self.assertEqual(json.loads(target.read_text())["api_key"], "gsk_simulated_only")
             self.assertNotIn("gsk_simulated_only", output.getvalue())
             self.assertTrue(target.is_relative_to(Path(temporary)))
@@ -71,6 +71,37 @@ class GroqGatewayTests(unittest.TestCase):
         self.assertEqual(result["answer"], "A reflective answer.")
         self.assertEqual(result["usage"]["total_tokens"], 33)
         self.assertGreaterEqual(result["duration_ms"], 0)
+
+    def test_conversation_history_keeps_both_roles_and_derived_seed_only(self):
+        value = payload()
+        value["history"] = [
+            {"role": "user", "content": "Original question and immutable cards."},
+            {"role": "assistant", "content": "My first interpretation."},
+            {"role": "user", "content": "A follow-up detail."},
+        ]
+        value["influences"] = {"seed": 456, "style": "wry", "symbolic": {"name": {"total": 79}}}
+        messages = server.groq_messages(value)
+        self.assertEqual([m["role"] for m in messages[1:]], ["user", "assistant", "user"])
+        self.assertEqual(messages[2]["content"], "My first interpretation.")
+        self.assertNotIn("timing", json.dumps(messages).lower())
+        self.assertIn("Eris: identity", messages[0]["content"])
+
+    def test_optional_numeric_seed_is_forwarded_without_raw_timing(self):
+        value = payload()
+        value["history"] = [{"role": "user", "content": "Question and cards."}]
+        value["influences"] = {"seed": 98765, "style": "measured"}
+        def opener(request, timeout):
+            body = json.loads(request.data)
+            self.assertEqual(body["seed"], 98765)
+            self.assertNotIn("selectionMono", request.data.decode())
+            return FakeResponse({"choices": [{"message": {"content": "A reflection."}}]})
+        server.groq_request(value, "simulated-secret", opener)
+
+    def test_rejects_unbounded_conversation_history(self):
+        value = payload()
+        value["history"] = [{"role": "user", "content": "x"}] * 11
+        with self.assertRaisesRegex(server.GatewayError, "history"):
+            server.groq_messages(value)
 
     def test_unconfigured_key_never_calls_provider(self):
         def forbidden(*args, **kwargs):

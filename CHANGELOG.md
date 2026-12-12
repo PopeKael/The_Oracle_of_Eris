@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-12
+
+- Added five modular, provider-independent Eris prompt resources shared by Local AI and Groq.
+- Added a local Chaos Engine for English ordinal numerology, bounded Law of Fives calculations, card coincidences and a reading-specific SHA-256 seed. Card selection and orientation remain cryptographically independent.
+- Captured reading/shuffle/cut/selection/reveal timing locally, derived narrative influences, then discarded raw timing before any provider request.
+- Added bounded chronological conversation history with both visitor and Oracle messages; a new draw resets the session.
+- Added collapsed Behind the Veil inspection for arithmetic, coincidences, selected influence, actual provider/model and available duration/usage.
+- Corrected the displayed interpreter after successful readings and offline fallback.
+- Added synthetic validation without live API calls.
+
 ## Unreleased
 
 - Replaced blind Groq key entry with a masked desktop field, live count, paste-to-replace, duplicate detection and explicit Save or Cancel. Open it with `Configure Groq.bat` or the existing Python command.

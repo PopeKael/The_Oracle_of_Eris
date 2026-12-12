@@ -1,4 +1,4 @@
-# The Oracle of Eris · 0.2.0
+# The Oracle of Eris · 0.3.0
 
 A self-contained, browser-based tarot reading room. Eris treats the cards as a reflective prompt, not a supernatural authority. There are no accounts, telemetry, mandatory packages or local language-model downloads.
 
@@ -12,7 +12,15 @@ Shuffle, cut, choose three face-down cards, and turn them over when ready. Posit
 
 **Offline** is the default and uses the built-in interpretation. **Local AI** sends the supplied name, question, follow-up and drawn cards to the local OpenAI-compatible endpoint you configure in Settings. **External AI · Groq** is unavailable until you configure a key and explicitly select that mode. If either AI mode fails, the reading falls back to Offline and explains why.
 
-Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 1200`, `reasoning_effort: low`, and `include_reasoning: false`. The project Python server sends requests to `https://api.groq.com/openai/v1/chat/completions`; the browser never receives the key. A successful response shows provider, model, elapsed time and token usage when Groq returns it.
+Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 1200`, `reasoning_effort: low`, and `include_reasoning: false`. The project Python server sends requests to `https://api.groq.com/openai/v1/chat/completions`; the browser never receives the key. A successful response shows the actual provider, model, elapsed time and token usage when Groq returns it. The derived reading seed is sent as Groq's optional `seed`; it does not affect the locally completed draw.
+
+## Eris and the Chaos Engine
+
+`prompts/eris-identity.md`, `eris-personality.md`, `eris-interpretation.md`, `eris-conversation.md` and `eris-examples.md` are provider-independent, separately editable instructions. Local AI and Groq receive all five. The locally executed `chaos-engine.js` calculates English ordinal name values, bounded Law of Fives associations, card coincidences and a reproducible SHA-256 reading seed. It never chooses, replaces or orients cards. Names containing unsupported characters are shown as unsupported rather than assigned English values.
+
+The browser records reading, shuffle, cut, selection and reveal timing only in page memory. After deriving the seed and symbolic influences, it discards the raw timestamps and elapsed values. Only the seed, chosen narrative style and bounded symbolic calculations may be sent to an AI provider; raw behavioural timing is never sent or treated as psychological evidence. A new reading starts a fresh, bounded in-memory conversation. Nothing is saved as personal reading history.
+
+After a reading, the collapsed **Behind the Veil** panel shows the arithmetic, detected coincidences, selected narrative influence and actual interpreter metadata. It never includes credentials or private model reasoning.
 
 ## Configure your own Groq key
 
@@ -27,13 +35,13 @@ External readings transmit the supplied question, optional name, follow-up conte
 
 ## Project files
 
-- `index.html`, `styles.css`, `app.js` — interface and interactions
+- `index.html`, `styles.css`, `app.js`, `chaos-engine.js` — interface, session and local symbolic calculations
 - `cards.js` — structured 78-card reference data
-- `prompts/` — editable Eris personality and interpretation instructions
+- `prompts/` — modular, editable, provider-independent Eris instructions
 - `server.py`, `configure_groq_key.py`, `Configure Groq.bat` — loopback server and private credential setup
 - `Start Oracle.bat`, `Stop Oracle.bat`, `wait_for_server.py`, `stop_server.py` — project-owned lifecycle
 - `docs/ARCHITECTURE.md`, `docs/ASSET_ATTRIBUTION.md` — design notes and credits
 
 ## Privacy
 
-Names, questions and readings are not saved by the app. Mode and local endpoint preferences are stored in browser local storage; API credentials are not. The server suppresses request logging and never returns the key. Google Fonts are an optional external font resource; installed serif fonts are used if they are unavailable.
+Names, questions and readings are not saved by the app. Mode and local endpoint preferences are stored in browser local storage; API credentials are not. The server suppresses request logging and never returns the key. External providers receive the supplied reading, bounded conversation and derived symbolic influences, but no raw behavioural timing. Google Fonts are an optional external font resource; installed serif fonts are used if they are unavailable.
