@@ -2,6 +2,7 @@
   if (window.OracleSoundtrack) return;
 
   const preferenceKey = 'eris-audio-preferences';
+  const volumeCurveVersion = 2;
   const music = new Audio(new URL('assets/audio/behind-the-veil.mp3', document.baseURI).href);
   const toggle = document.querySelector('#audioToggle');
   const popover = document.querySelector('#audioControls');
@@ -11,12 +12,20 @@
   const waves = document.querySelector('#audioWaves');
   const slash = document.querySelector('#audioSlash');
   const activationEvents = ['pointerdown', 'keydown', 'touchend', 'click'];
-  let preferences = { volume: 0.35, muted: false };
+  let preferences = { volume: 0.3, muted: false };
+  let migrateSavedVolume = false;
   let readingDuck = false, startPromise = null, fadeFrame = 0, playbackGeneration = 0;
 
   try {
     const saved = JSON.parse(localStorage.getItem(preferenceKey) || '{}');
-    if (typeof saved.volume === 'number' && Number.isFinite(saved.volume)) preferences.volume = Math.max(0, Math.min(1, saved.volume));
+    if (typeof saved.volume === 'number' && Number.isFinite(saved.volume)) {
+      const savedVolume = Math.max(0, Math.min(1, saved.volume));
+      if (saved.volumeCurveVersion === volumeCurveVersion) preferences.volume = savedVolume;
+      else {
+        preferences.volume = Math.sqrt(savedVolume);
+        migrateSavedVolume = true;
+      }
+    }
     if (typeof saved.muted === 'boolean') preferences.muted = saved.muted;
   } catch { /* Audio remains usable when browser storage is unavailable. */ }
 
@@ -25,9 +34,12 @@
   music.volume = 0;
 
   function savePreferences() {
-    try { localStorage.setItem(preferenceKey, JSON.stringify(preferences)); } catch { /* Playback controls still work without storage. */ }
+    try { localStorage.setItem(preferenceKey, JSON.stringify({ ...preferences, volumeCurveVersion })); } catch { /* Playback controls still work without storage. */ }
   }
-  function targetVolume() { return preferences.muted ? 0 : preferences.volume * (readingDuck ? 0.72 : 1); }
+  function targetVolume() {
+    const audioGain = Math.pow(preferences.volume, 2);
+    return preferences.muted ? 0 : audioGain * (readingDuck ? 0.72 : 1);
+  }
   function cancelFade() { if (fadeFrame) cancelAnimationFrame(fadeFrame); fadeFrame = 0; }
   function fadeTo(target, duration = 350) {
     cancelFade();
@@ -80,6 +92,8 @@
     startPromise = null;
   }
   function setReadingDuck(enabled) { readingDuck = Boolean(enabled); fadeTo(targetVolume(), 1500); }
+
+  if (migrateSavedVolume) savePreferences();
 
   toggle.addEventListener('click', () => {
     const open = popover.classList.contains('hidden');

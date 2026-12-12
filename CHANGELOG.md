@@ -12,6 +12,7 @@
 
 ## Unreleased
 
+- Changed the soundtrack slider to a squared gain curve with a 30% default (9% gain); existing linear preferences are migrated once to preserve their actual gain.
 - Added the Behind the Veil soundtrack with guarded looping playback, a 35% default, fade-in, discreet volume/mute controls, saved preferences, completed-reading ducking and lifecycle shutdown. The runtime MP3 is tracked; its WAV production master remains outside Git.
 - Refined the five compact Eris prompts around wisdom, mischief, intimacy, mysticism and restraint; centred readings on one worthwhile observation and clarified playful interpretation versus supplied Chaos Engine calculations.
 - Updated the personality reference and creative evaluation guidance for conversational pacing, natural conclusions and the Phase 1.5 Pope Kael comparison.

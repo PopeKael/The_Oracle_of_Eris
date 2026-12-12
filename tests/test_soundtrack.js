@@ -72,11 +72,13 @@ test('starts one looping MP3 instance on entry and ignores repeated activation e
   assert.equal(app.audio.src, 'https://ariadne.dia.net.au/workspaces/oracle-of-eris/assets/audio/behind-the-veil.mp3');
   assert.equal(app.audio.loop, true);
   assert.equal(app.audio.playCalls, 1);
+  assert.equal(app.elements.get('#musicVolume').value, '30');
+  assert.equal(app.elements.get('#musicPercent').textContent, '30%');
   assert.deepEqual({ ...app.music.getPlaybackState() }, { paused: false, currentTime: 0, loop: true, volume: 0 });
   app.document.dispatch('pointerdown'); app.document.dispatch('keydown'); await app.settle();
   assert.equal(app.audio.playCalls, 1);
   app.flushFades();
-  assert.equal(app.audio.volume, 0.35);
+  assert.equal(app.audio.volume, 0.09);
   assert.ok(audio.length > 0);
 });
 
@@ -87,15 +89,30 @@ test('waits for a permitted interaction when page-entry autoplay is blocked', as
   app.document.dispatch('pointerdown'); await app.settle(); app.flushFades();
   assert.equal(app.audio.playCalls, 2);
   assert.equal(app.audio.paused, false);
-  assert.equal(app.audio.volume, 0.35);
+  assert.equal(app.audio.volume, 0.09);
+});
+
+test('migrates saved linear volume once and preserves its actual gain', async () => {
+  const storage = new Map([['eris-audio-preferences', JSON.stringify({ volume: 0.35, muted: false })]]);
+  const first = harness({ storage }); await first.settle(); first.flushFades();
+  const migrated = JSON.parse(storage.get('eris-audio-preferences'));
+  assert.ok(Math.abs(first.music.getPreferences().volume - Math.sqrt(0.35)) < 1e-12);
+  assert.equal(migrated.volumeCurveVersion, 2);
+  assert.ok(Math.abs(first.audio.volume - 0.35) < 1e-12);
+  assert.equal(first.elements.get('#musicVolume').value, '59');
+
+  const second = harness({ storage }); await second.settle(); second.flushFades();
+  assert.equal(second.music.getPreferences().volume, migrated.volume);
+  assert.equal(second.elements.get('#musicVolume').value, '59');
+  assert.ok(Math.abs(second.audio.volume - 0.35) < 1e-12);
 });
 
 test('ducks and restores volume smoothly around completed readings', async () => {
   const app = harness(); await app.settle(); app.flushFades();
   app.music.setReadingDuck(true); app.flushFades();
-  assert.equal(app.audio.volume, 0.35 * 0.72);
+  assert.equal(app.audio.volume, 0.09 * 0.72);
   app.music.setReadingDuck(false); app.flushFades();
-  assert.equal(app.audio.volume, 0.35);
+  assert.equal(app.audio.volume, 0.09);
 });
 
 test('stores slider and mute preferences across page sessions and stops on exit', async () => {
@@ -107,9 +124,11 @@ test('stores slider and mute preferences across page sessions and stops on exit'
   assert.equal(toggle.getAttribute('aria-expanded'), 'true');
   slider.value = '64'; slider.dispatch('input'); first.flushFades();
   assert.equal(first.elements.get('#musicPercent').textContent, '64%');
+  assert.ok(Math.abs(first.audio.volume - 0.64 ** 2) < 1e-12);
   mute.dispatch('click'); first.flushFades();
   const saved = JSON.parse(first.storage.get('eris-audio-preferences'));
   assert.equal(saved.volume, 0.64); assert.equal(saved.muted, true);
+  assert.equal(saved.volumeCurveVersion, 2);
   const second = harness({ storage: first.storage }); await second.settle(); second.flushFades();
   assert.equal(second.elements.get('#musicVolume').value, '64');
   assert.equal(second.elements.get('#musicPercent').textContent, '64%');

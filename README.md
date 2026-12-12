@@ -16,7 +16,7 @@ Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 
 
 ## Soundtrack
 
-**Behind the Veil** by **The AI Whisperer** plays continuously in the Oracle. Playback starts on page entry where the browser permits it, or on the first user interaction otherwise. It fades in, loops, and defaults to 35% volume. Use the speaker beside Settings to open the volume slider and mute controls. Volume and mute preferences are stored in this browser. Completed readings gently lower the music; beginning another reading restores the selected level. Leaving the Oracle stops its player. The runtime MP3 is `assets/audio/behind-the-veil.mp3`; the supplied WAV production master is kept at `D:\Downloads\Oracle of Eris.wav`, outside Git.
+**Behind the Veil** by **The AI Whisperer** plays continuously in the Oracle. Playback starts on page entry where the browser permits it, or on the first user interaction otherwise. It fades in, loops, and defaults to 30% slider volume. The slider uses a squared gain curve (`slider fraction²`), so 30% produces 9% audio gain. Use the speaker beside Settings to open the volume slider and mute controls. Volume and mute preferences are stored in this browser; older linear-volume preferences are converted once with a square root so their actual gain is preserved. Completed readings gently lower the music; beginning another reading restores the selected level. Leaving the Oracle stops its player. The runtime MP3 is `assets/audio/behind-the-veil.mp3`; the supplied WAV production master is kept at `D:\Downloads\Oracle of Eris.wav`, outside Git.
 
 ## Eris and the Chaos Engine
 
