@@ -16,11 +16,13 @@ Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 
 
 ## Eris and the Chaos Engine
 
-`prompts/eris-identity.md`, `eris-personality.md`, `eris-interpretation.md`, `eris-conversation.md` and `eris-examples.md` are provider-independent, separately editable instructions. Local AI and Groq receive all five. The locally executed `chaos-engine.js` calculates English ordinal name values, bounded Law of Fives associations, card coincidences and a reproducible SHA-256 reading seed. It never chooses, replaces or orients cards. Names containing unsupported characters are shown as unsupported rather than assigned English values.
+`prompts/eris-identity.md`, `eris-personality.md`, `eris-interpretation.md`, `eris-conversation.md` and `eris-examples.md` are provider-independent, separately editable runtime instructions. Local AI and Groq receive all five. The final file contains originality guidance rather than sample readings, reducing the chance that a model repeats a polished example. The full character design is documented in [ERIS_PERSONALITY.md](docs/ERIS_PERSONALITY.md). The locally executed `chaos-engine.js` calculates English ordinal name values, bounded Law of Fives associations, card coincidences and a reproducible SHA-256 reading seed. It never chooses, replaces or orients cards. Names containing unsupported characters are shown as unsupported rather than assigned English values.
 
 The browser records reading, shuffle, cut, selection and reveal timing only in page memory. After deriving the seed and symbolic influences, it discards the raw timestamps and elapsed values. Only the seed, chosen narrative style and bounded symbolic calculations may be sent to an AI provider; raw behavioural timing is never sent or treated as psychological evidence. A new reading starts a fresh, bounded in-memory conversation. Nothing is saved as personal reading history.
 
 After a reading, the collapsed **Behind the Veil** panel shows the arithmetic, detected coincidences, selected narrative influence and actual interpreter metadata. It never includes credentials or private model reasoning.
+
+For local personality development, see [the evaluation criteria](docs/ERIS_PERSONALITY_EVALUATION.md). Its fixture page under `tests/` uses only Ariadne's secure, same-origin managed route and requires a compatible model already resident; it never calls Groq or changes the production card draw.
 
 ## Configure your own Groq key
 

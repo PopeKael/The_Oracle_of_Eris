@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eris personality evaluation</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.55 Georgia, serif; background: #18120f; color: #eee1c6; }
+    body { max-width: 980px; margin: 2rem auto; padding: 0 1rem 4rem; }
+    h1, h2 { color: #d2ad68; } button { background: #a37834; color: #fff7e8; border: 0; border-radius: 5px; padding: .7rem 1rem; margin: .25rem; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; } #status { padding: .8rem; border: 1px solid #65523a; } article { border-top: 1px solid #65523a; padding: 1rem 0; }
+    article pre { white-space: pre-wrap; font: inherit; } .meta { color: #c6b99d; font: .9rem/1.5 system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Eris personality evaluation</h1>
+  <p>This local fixture calls Ariadne's same-origin managed reading route. It never calls Groq, another external provider, or Ollama directly. It uses the first compatible resident model only and will not preload, calibrate, or change models.</p>
+  <p id="status" role="status">Checking Ariadne's installed and resident model catalogue…</p>
+  <button id="baseline" disabled>Run Jim baseline</button>
+  <button id="suite" disabled>Run full evaluation</button>
+  <section id="results" aria-live="polite"></section>
+  <script src="../cards.js"></script>
+  <script src="../chaos-engine.js"></script>
+  <script src="./eris_personality_eval.js"></script>
+</body>
+</html>

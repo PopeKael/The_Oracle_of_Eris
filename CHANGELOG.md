@@ -12,6 +12,8 @@
 
 ## Unreleased
 
+- Rebuilt the five compact Eris prompts around an original, emotionally responsive voice, connected tarot narratives, accurate use of supplied influences and follow-up continuity; removed reusable sample answers that encouraged imitation.
+- Added a separate comprehensive personality reference and a secure-origin local evaluation fixture with the established Jim spread, influence variation and seven visitor situations.
 - Show the selected managed model's resident context and clarify that residency does not guarantee admission readiness. Explain local admission failures concisely in the reading and retain classified Host details under Behind the Veil.
 - Display the runtime context for warm models and document how Ariadne Host admission governs managed inference. Oracle does not calibrate or transition models automatically.
 - Added Ariadne lifecycle navigation, ownership-aware Start/Stop/Restart behavior, managed-reading cancellation before shutdown, and resilient integrated settings access.
