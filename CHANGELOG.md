@@ -12,6 +12,7 @@
 
 ## Unreleased
 
+- Added Ariadne lifecycle navigation, ownership-aware Start/Stop/Restart behavior, managed-reading cancellation before shutdown, and resilient integrated settings access.
 - Added Ariadne Workshop integration support: Ariadne-managed installed-model selection, protected local interpretation and cancellation, while preserving standalone operation and the Oracle-owned explicit Groq gateway.
 
 - Replaced blind Groq key entry with a masked desktop field, live count, paste-to-replace, duplicate detection and explicit Save or Cancel. Open it with `Configure Groq.bat` or the existing Python command.

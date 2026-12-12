@@ -47,6 +47,8 @@ External readings transmit the supplied question, optional name, follow-up conte
 Names, questions and readings are not saved by the app. Mode and local endpoint preferences are stored in browser local storage; API credentials are not. The server suppresses request logging and never returns the key. External providers receive the supplied reading, bounded conversation and derived symbolic influences, but no raw behavioural timing. Google Fonts are an optional external font resource; installed serif fonts are used if they are unavailable.
 
 ## Ariadne Workshop
+When opened from Workshop, the header also provides **Return to Workshop** (leaves the Oracle running) and **Exit Oracle** (requests a controlled Ariadne-owned shutdown). Closing a browser tab alone does not stop the app. Workshop offers Open, Restart and Stop only when Ariadne positively owns the process; active managed readings are cancelled and their local inference leases are drained before shutdown. Independently launched instances remain under their own operator's control.
+
 
 The Oracle can run independently as described above or be launched as a managed Workshop application from Ariadne. In Workshop, choose **Ariadne-managed local AI** to use a compatible installed model through Ariadne's normal Rust Host admission and GPU controls. The resident model is preferred; no model is downloaded and Ariadne's default chat model is not changed. The standalone custom Local AI endpoint is unavailable while integrated.
 

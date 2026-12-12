@@ -106,6 +106,28 @@ async function refreshStatus() { try {
 async function testGroq() { const status = $('#connectionStatus'); status.textContent = 'Checking Groq key and model access… This does not generate a reading.'; $('#testGroq').disabled = true; try { const response = await fetch(`${oracleApiBase()}/api/groq/test`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }), data = await response.json(); if (!response.ok) throw new Error(data.error || `Test failed (HTTP ${response.status}).`); if (!data.model_available) throw new Error(`Groq accepted the key, but ${data.model} is not available to this project.`); status.textContent = `Groq key accepted · ${data.model} available · ${(data.duration_ms / 1000).toFixed(1)} sec · no completion generated`; } catch (error) { status.textContent = `Groq connection failed: ${error.message || 'Unexpected error.'}`; } finally { $('#testGroq').disabled = !externalConfigured; } }
 action.onclick = () => { if (phase === 'shuffle') shuffleDeck(); else if (phase === 'cut') { try { cutDeck(); } catch (error) { console.error('Could not lay out the selection cards.', error); action.disabled = false; action.textContent = 'Try the cut again'; stage('The cut could not be completed.', error.message || 'Refresh the chamber and try again.', 'A SMALL INTERRUPTION'); } } };
 $('#cancelManaged').onclick = cancelManagedReading; $('#begin').onclick = begin; $('#reset').onclick = () => location.reload(); $('#ask').onclick = ask; $('#followQuestion').addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
+const returnWorkshop = $('#returnWorkshop'), exitOracle = $('#exitOracle');
+function confirmLeaveOracle() { return (phase !== 'welcome' || activeManagedRequest) ? window.confirm('Leaving now will discard this in-progress reading from the page. Continue?') : true; }
+returnWorkshop.onclick = async event => { if (!confirmLeaveOracle()) { event.preventDefault(); return; } if (activeManagedRequest) { event.preventDefault(); await cancelManagedReading(); location.assign(returnWorkshop.href); } };
+exitOracle.onclick = async () => {
+  if (!confirmLeaveOracle()) return;
+  if (!ariadneIntegrated) { window.alert('Ariadne lifecycle controls are available only when opened from Workshop.'); return; }
+  exitOracle.disabled = true; exitOracle.textContent = 'STOPPING…';
+  try {
+    const response = await fetch(oracleAriadneApi('api/oracle/stop'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const result = await response.json();
+    if (!response.ok || !result.ok) window.alert(result.message || 'Ariadne could not stop this Oracle instance. It may be running independently.');
+    location.assign(returnWorkshop.href);
+  } catch (error) {
+    window.alert(`Ariadne could not confirm shutdown: ${error.message || 'connection failed'}. Returning to Workshop; the Oracle may still be running.`);
+    location.assign(returnWorkshop.href);
+  }
+};
+function exposeAriadneNavigation() {
+  ariadneIntegrated = new URLSearchParams(location.search).get('ariadne') === '1';
+  returnWorkshop.classList.toggle('hidden', !ariadneIntegrated);
+  exitOracle.classList.toggle('hidden', !ariadneIntegrated);
+}
 $('#settingsBtn').onclick = () => { $('#mode').value = config.mode; $('#endpoint').value = config.endpoint; $('#model').value = config.model; $('#temperature').value = config.temperature; $('#maxTokens').value = config.maxTokens; modeChanged(); $('#settings').showModal(); };
 $('#mode').onchange = modeChanged; $('#managedModel').onchange = () => { $('#activeMode').textContent = modeLabel(); }; $('#testGroq').onclick = testGroq; $('#settings form').onsubmit = () => { config = { mode: $('#mode').value, endpoint: $('#endpoint').value.trim(), model: $('#mode').value === 'ariadne' ? $('#managedModel').value : $('#model').value.trim(), temperature: $('#temperature').value, maxTokens: $('#maxTokens').value }; if (config.mode === 'external' && !externalConfigured) config.mode = 'offline'; localStorage.setItem(settingsKey, JSON.stringify(config)); $('#activeMode').textContent = modeLabel(); };
-refreshStatus();
+exposeAriadneNavigation(); refreshStatus();
