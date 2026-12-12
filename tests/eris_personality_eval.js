@@ -4,7 +4,8 @@
   const labels = ['PAST', 'PRESENT', 'FUTURE'];
   const modelCatalogueUrl = new URL('../../../api/oracle/models', location.href).pathname;
   const readingUrl = new URL('../../../api/oracle/read', location.href).pathname;
-  let model = null, runNumber = 0;
+  const evaluationModel = 'qwen3.5:9b-q4_K_M';
+  let model = null, modelRow = null, runNumber = 0;
 
   const card = (name, orientation = 'upright') => {
     const source = window.TAROT_CARDS.find((item) => item.name === name);
@@ -50,11 +51,27 @@
     const request = { name, question, cards, influences, history: history.length ? history : [{ role: 'user', content: `Original question: ${question}` }],
       model, request_id: crypto.randomUUID() };
     const response = await fetch(readingUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request),
-      cache: 'no-store', signal: AbortSignal.timeout(90000) });
-    const data = await response.json();
-    if (!response.ok || !data.ok) throw new Error(`${id}: ${data.error || `Ariadne returned HTTP ${response.status}.`}`);
-    const resultMeta = `${data.model} · ${data.duration_ms} ms · ${data.completion_status || (data.complete ? 'complete' : 'incomplete')} · context/inference managed by Ariadne · style ${influences.style}, emphasis ${influences.emphasis + 1}/4, seed ${influences.seed} · usage ${JSON.stringify(data.usage || {})}`;
-    addResult(`${String(runNumber).padStart(2, '0')} · ${id}`, resultMeta, data.answer || 'EMPTY RESPONSE');
+      cache: 'no-store', signal: AbortSignal.timeout(330000) });
+    const rawBody = await response.text();
+    let data;
+    try { data = JSON.parse(rawBody); }
+    catch { data = { ok: false, error: 'Ariadne returned a non-JSON response.', raw_response: rawBody }; }
+    if (!response.ok || data.ok !== true) {
+      const diagnostic = JSON.stringify(data, null, 2);
+      status.textContent = `${id} was rejected by Ariadne (HTTP ${response.status}). Full diagnostic: ${diagnostic}`;
+      addResult(`${String(runNumber).padStart(2, '0')} · ${id} · admission rejected`,
+        `HTTP ${response.status} · selected ${model} · installed ${Boolean(modelRow)} · resident before request ${Boolean(modelRow?.resident)} · admission rejected`,
+        diagnostic);
+      throw new Error(`${id}: Ariadne rejected the managed reading (HTTP ${response.status}); see the full diagnostic above.`);
+    }
+    const complete = data.complete === true && data.completion_status === 'complete';
+    const completion = complete ? 'complete' : (data.completion_status || (data.complete === false ? 'incomplete' : 'unverified/incomplete'));
+    const resultMeta = `${data.model || model} · ${data.duration_ms ?? 'unknown'} ms · ${completion} · installed ${Boolean(modelRow)} · resident before request ${Boolean(modelRow?.resident)} · admitted ${complete ? 'yes' : 'unverified'} · style ${influences.style}, emphasis ${influences.emphasis + 1}/4, seed ${influences.seed} · usage ${JSON.stringify(data.usage || {})}`;
+    addResult(`${String(runNumber).padStart(2, '0')} · ${id}${complete ? '' : ' · INCOMPLETE'}`, resultMeta, data.answer || 'EMPTY RESPONSE');
+    if (!complete) {
+      status.textContent = `${id} returned text but did not report both complete: true and completion_status: "complete". Treating it as incomplete; later readings were stopped.`;
+      throw new Error(`${id}: incomplete or unverified response; see the result above.`);
+    }
     return data;
   }
 
@@ -125,11 +142,15 @@
     try {
       const response = await fetch(modelCatalogueUrl, { cache: 'no-store' }), catalogue = await response.json();
       if (!response.ok || catalogue.ok !== true) throw new Error(catalogue.detail || 'Ariadne model catalogue is unavailable.');
-      model = catalogue.resident_model;
-      if (!model) throw new Error('No chat model is resident. The fixture will not load, calibrate, or substitute a model.');
-      const row = catalogue.models.find((item) => item.id === model);
-      if (!row || !row.resident) throw new Error('Ariadne did not verify the resident chat model. The fixture will not start a cold model.');
-      status.textContent = `Ready · ${model} resident at ${Number(row.resident_context_tokens || 0).toLocaleString()} tokens. Requests use Ariadne's same-origin managed route.`;
+      const compatible = Array.isArray(catalogue.models) ? catalogue.models : [];
+      const resident = compatible.find((item) => item.resident === true);
+      modelRow = resident || compatible.find((item) => item.id === evaluationModel);
+      if (!modelRow) throw new Error(`No compatible resident model is available and ${evaluationModel} is not listed as an installed compatible chat model. Catalogue: ${JSON.stringify(catalogue, null, 2)}`);
+      model = modelRow.id;
+      const residency = modelRow.resident
+        ? `resident at ${Number(modelRow.resident_context_tokens || 0).toLocaleString()} tokens`
+        : 'installed but not resident; Ariadne will decide admission during the managed reading request';
+      status.textContent = `Ready · ${model} is ${residency}. The fixture does not preload, unload or calibrate models; requests use Ariadne's managed route and Rust Host admission.`;
       disable(false);
     } catch (error) { status.textContent = error.message || 'Could not inspect Ariadne model residency.'; }
   }

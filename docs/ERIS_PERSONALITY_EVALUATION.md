@@ -54,11 +54,25 @@ Do **not** score by word count, paragraph count, presence of every card or influ
 
 ## Technical checks and route
 
-Open `https://ariadne.dia.net.au/workspaces/oracle-of-eris/tests/eris_personality_eval.html?ariadne=1`. The page verifies that a compatible model is already resident before enabling the evaluation buttons. It never loads or calibrates a model, calls Groq, contacts another external provider, calls Ollama directly, persists outputs or alters production card selection.
+Open `https://ariadne.dia.net.au/workspaces/oracle-of-eris/tests/eris_personality_eval.html?ariadne=1`. The page checks Ariadne's installed compatible chat models and residency, then enables the evaluation when it can select a compatible resident model or the requested installed Qwen model. It does not load, unload or calibrate a model, call Groq or another external provider, call Ollama directly, persist outputs or alter production card selection.
 
-For each response, record the actual model, narrative style, emphasis, seed, elapsed time, completion status and token usage shown by Ariadne. Require all requests to complete. If Ariadne or a resident model is unavailable, stop and report that live evaluation could not be performed; do not bypass admission. Keep the three Pope Kael readings in the human review only, not in Git, docs, logs or fixture files.
+For each response, record the actual model, narrative style, emphasis, seed, elapsed time, completion status and token usage shown by Ariadne. Require all requests to complete. If Ariadne rejects admission, preserve and investigate its full technical diagnostic; do not bypass admission. Keep the three Pope Kael readings in the human review only, not in Git, docs, logs or fixture files.
 
 The Ariadne adapter exposes complete/incomplete status, not Ollama's raw `done_reason`. This fixture cannot report that provider field. Existing deterministic Chaos Engine tests remain separate from prose review.
+
+Run the focused regressions with `node --test tests/test_chaos_engine.js tests/test_personality_eval.js`.
 ## Phase 1.4 live run status
 
-The Pope Kael comparison fixture and deterministic input checks are implemented. Live generation could not be run during this validation: Ariadne's secure model catalogue reported `qwen3.5:9b-q4_K_M` installed but not resident, with no other compatible model resident. The fixture correctly refuses to load or substitute a model. No direct Ollama access, external inference, or model preload was used. Therefore there are no Pope Kael readings to assess or include; creative acceptance remains pending a future run when a compatible model is resident under Ariadne's existing policy.
+The earlier live check found `qwen3.5:9b-q4_K_M` installed but not resident and stopped because the harness required residency. That resident-only fixture restriction is now superseded by the managed selection and admission behavior below. Creative acceptance remains pending review of the actual complete readings.
+
+## Managed model selection and admission
+
+The fixture reads Ariadne's `/api/oracle/models` catalogue, which contains installed compatible chat models and their current residency. It prefers a compatible resident model. If none is resident, the Pope Kael evaluation selects `qwen3.5:9b-q4_K_M` only when Ariadne lists it as installed and chat-compatible; it does not substitute an external provider or an unlisted model.
+
+The fixture submits each reading to Ariadne's existing `/api/oracle/read` endpoint. It does not require a Home or Chat session and does not independently load, unload or calibrate models. Ariadne applies the same managed context policy used for cold model inference, then Rust Host makes the final admission decision under its existing resource safeguards and inference leases. A model being **installed** means Ariadne lists it as a usable chat model; **resident** means the runtime currently reports it loaded; **admitted** means Rust Host has accepted the specific inference request. Installation or residency alone does not prove admission.
+
+If Rust Host rejects a request, the fixture stops and shows the complete JSON diagnostic returned by Ariadne, including its admission state and technical diagnostic when provided. Investigate that evidence without bypassing safeguards. A successful HTTP status is not sufficient for completion: the fixture requires both `complete: true` and `completion_status: "complete"`. Missing or contradictory completion evidence is marked unverified/incomplete, the returned text is preserved as such for review, and later comparison requests stop.
+
+The browser allows up to 330 seconds for a managed request, slightly longer than Ariadne's default 300-second Oracle inference deadline so the adapter can return its own timeout diagnostic. Each Pope Kael variant starts from a fresh context containing only the original question. Preserve model, generation duration, token usage, narrative style, emphasis, seed and completion status with each response.
+
+Generated readings and private evaluation outputs belong only in the human review and must not be committed or added to project documentation, logs or fixtures. Existing deterministic Chaos Engine tests remain separate from creative review.

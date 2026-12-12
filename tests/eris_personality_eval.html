@@ -14,7 +14,7 @@
 </head>
 <body>
   <h1>Eris personality evaluation</h1>
-  <p>This local fixture calls Ariadne's same-origin managed reading route. It never calls Groq, another external provider, or Ollama directly. It uses the first compatible resident model only and will not preload, calibrate, or change models.</p>
+  <p>This fixture calls Ariadne's same-origin managed reading route only. It prefers a compatible resident chat model; otherwise it selects the installed compatible qwen3.5:9b-q4_K_M model and lets Ariadne's Rust Host decide whether inference can be admitted safely. It never calls Groq, another external provider, or Ollama directly, and never preloads, unloads or calibrates a model.</p>
   <p id="status" role="status">Checking Ariadne's installed and resident model catalogue…</p>
   <button id="baseline" disabled>Run Jim baseline</button>
   <button id="suite" disabled>Run full evaluation</button>
@@ -22,6 +22,6 @@
   <section id="results" aria-live="polite"></section>
   <script src="../cards.js"></script>
   <script src="../chaos-engine.js"></script>
-  <script src="./eris_personality_eval.js?phase=1.4"></script>
+  <script src="./eris_personality_eval.js?phase=1.4.1"></script>
 </body>
 </html>
