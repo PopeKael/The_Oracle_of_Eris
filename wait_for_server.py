@@ -1,14 +1,15 @@
 """Wait only for The Oracle of Eris on its dedicated loopback URL."""
 from argparse import ArgumentParser
 from time import monotonic, sleep
-from urllib.request import urlopen
+from urllib.request import ProxyHandler, build_opener
 
 URL = "http://127.0.0.1:8755/"
+OPENER = build_opener(ProxyHandler({}))
 
 def ready() -> bool:
     try:
-        with urlopen(URL, timeout=0.8) as response:
-            if response.headers.get("X-Oracle-Of-Eris") != "0.1.0":
+        with OPENER.open(URL, timeout=0.8) as response:
+            if response.headers.get("X-Oracle-Of-Eris") != "0.2.0":
                 return False
             body = response.read().decode("utf-8", errors="replace")
             return "<title>The Oracle of Eris</title>" in body

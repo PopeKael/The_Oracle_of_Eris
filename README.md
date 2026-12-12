@@ -1,32 +1,39 @@
-# The Oracle of Eris · 0.1.0
+# The Oracle of Eris · 0.2.0
 
-A self-contained, browser-based tarot reading room. Eris treats the Rider-Waite-Smith cards as a reflective prompt, not a supernatural authority. The application has no accounts, telemetry, cloud requirement, or mandatory packages.
+A self-contained, browser-based tarot reading room. Eris treats the cards as a reflective prompt, not a supernatural authority. There are no accounts, telemetry, mandatory packages or local language-model downloads.
 
 ## Start
 
-On Windows 11 with Python 3 available, double-click **Start Oracle.bat**. It starts a static server bound only to `127.0.0.1:8755`, verifies the server identifies itself as this project, then opens `http://127.0.0.1:8755/`. Double-click **Stop Oracle.bat** to request shutdown from this project's server using its per-run local token. Alternatively, run `python server.py` from this folder and press Ctrl+C to stop it.
+On Windows with Python 3 available, double-click **Start Oracle.bat**. It starts the project's standard-library Python server bound only to `127.0.0.1:8755`, verifies that the response identifies this project, then opens `http://127.0.0.1:8755/`. Double-click **Stop Oracle.bat** to request shutdown from this project's server using its per-run local token. Alternatively, run `python server.py` from this folder and press Ctrl+C to stop it. The project never changes DNS, hosts files, proxies, firewall rules, or other services.
 
-Internet is only used for Google Fonts. The interface falls back to installed serif fonts when offline. The card meanings, artwork-like symbolic faces, and reading experience work without a network connection.
+## Reading and AI modes
 
-## Reading
+Shuffle, cut, choose three face-down cards, and turn them over when ready. Positions are Past, Present and Future. Shuffling, selection and orientation happen locally; an AI provider cannot select or replace cards.
 
-Enter a name or question if you wish, shuffle, cut, choose three face-down cards, then turn each over. The positions are Past, Present, Future. Each reading uses cryptographically sourced Fisher–Yates shuffling with rejection sampling, and never repeats a card. A random orientation is assigned locally. The AI endpoint cannot influence the draw.
+**Offline** is the default and uses the built-in interpretation. **Local AI** sends the supplied name, question, follow-up and drawn cards to the local OpenAI-compatible endpoint you configure in Settings. **External AI · Groq** is unavailable until you configure a key and explicitly select that mode. If either AI mode fails, the reading falls back to Offline and explains why.
 
-Offline interpretation is the default. To enable a local compatible model, open **Settings** and enter a chat-completions endpoint such as one exposed by Ollama or LM Studio, plus the model identifier if required. Endpoint and model behaviour varies; failures fall back to the offline reading. The optional API key and endpoint are stored in this browser's local storage. Avoid entering sensitive context if you do not trust the configured endpoint.
+Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 1200`, `reasoning_effort: low`, and `include_reasoning: false`. The project Python server sends requests to `https://api.groq.com/openai/v1/chat/completions`; the browser never receives the key. A successful response shows provider, model, elapsed time and token usage when Groq returns it.
+
+## Configure your own Groq key
+
+1. Create an API key in your own Groq account. Usage and any charges are governed by your account and Groq's current terms.
+2. From this project folder, run `python configure_groq_key.py` in PowerShell or Command Prompt. The key prompt hides typed characters. The script writes the key to `%APPDATA%\Oracle of Eris\private\groq.json`, outside the web-served project and Git repository. It does not print the key.
+3. Restart **Start Oracle.bat** so the server rereads the configuration. Open Settings; Groq should show as configured and the external option will become available.
+4. Select **External AI · Groq** to enable it for readings. Use **Test Groq connection** only when you intend to send a brief test request; that request may consume API quota. The app never tests automatically.
+
+To remove the key, stop the Oracle server and delete `%APPDATA%\Oracle of Eris\private\groq.json`. You can run the setup script again to replace it. Do not paste the key into chat, project files, command-line arguments or browser settings. Keep Windows account access protected.
+
+External readings transmit the supplied question, optional name, follow-up context and the three drawn cards, including their orientation and reference meanings, to Groq. Local AI sends those reading details only to the endpoint you configure. Use Offline if you do not want reading content sent to an AI service.
 
 ## Project files
 
-- `index.html`, `styles.css`, `app.js` — experience and interactions
-- `cards.js` — complete structured 78-card reference data
+- `index.html`, `styles.css`, `app.js` — interface and interactions
+- `cards.js` — structured 78-card reference data
 - `prompts/` — editable Eris personality and interpretation instructions
-- `server.py`, `Start Oracle.bat` — local startup
-- `wait_for_server.py`, `Stop Oracle.bat`, `stop_server.py` — readiness and project-owned shutdown
+- `server.py`, `configure_groq_key.py` — loopback server and private credential setup
+- `Start Oracle.bat`, `Stop Oracle.bat`, `wait_for_server.py`, `stop_server.py` — project-owned lifecycle
 - `docs/ARCHITECTURE.md`, `docs/ASSET_ATTRIBUTION.md` — design notes and credits
-
-## Known limitations
-
-Card faces use bespoke symbolic glyph compositions rather than the full scanned Pamela Colman Smith illustrations. The first release has one spread and an intentionally compact offline synthesis. Local compatible endpoints have differing CORS and API conventions; if direct browser access is blocked by the endpoint, use offline mode. The settings prompt is editable in files, but the application UI currently loads the shipped personality and interpretation prompts from disk. An embedded browser runtime may not share the Windows host's loopback network; use a local browser on the same Windows session for visual checks if an embedded browser reports a loopback timeout.
 
 ## Privacy
 
-Names, questions and readings remain in the current page and are not saved. AI settings persist in browser local storage. If AI is enabled, the reading text is sent to the configured endpoint on the local network; the app itself sends no analytics.
+Names, questions and readings are not saved by the app. Mode and local endpoint preferences are stored in browser local storage; API credentials are not. The server suppresses request logging and never returns the key. Google Fonts are an optional external font resource; installed serif fonts are used if they are unavailable.

@@ -7,6 +7,8 @@ local-settings.json
 settings.local.json
 *.secret
 *.token
+*groq*.json
+*.credential.json
 
 # Private readings and context
 /readings/

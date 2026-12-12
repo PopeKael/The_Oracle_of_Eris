@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-12
+
+- Added explicit Offline, Local AI and External AI modes; Offline remains the default.
+- Added a server-side Groq gateway for `openai/gpt-oss-120b`; credentials are configured with a hidden prompt and stored outside the project and web root.
+- Added explicit Groq connection testing, live configuration status, provider/model display, duration and usage reporting, readable errors and visible Offline fallback explanations.
+- Documented external data transmission and own-key setup; no provider requests are made automatically.
+- Removed the browser API-key setting and migration-clears any previously saved key from browser settings.
+- Updated launcher identity checking and architecture/privacy documentation.
+
 ## 0.1.0 — 2026-12-12
 
 - First complete prototype: occult reading chamber, full 78-card deck, upright/reversed meanings, cryptographic draws, three-card Past/Present/Future selection and reveal, offline readings, optional OpenAI-compatible endpoint, settings, and Windows launcher.
