@@ -12,6 +12,7 @@
 
 ## Unreleased
 
+- Added the Behind the Veil soundtrack with guarded looping playback, a 35% default, fade-in, discreet volume/mute controls, saved preferences, completed-reading ducking and lifecycle shutdown. The runtime MP3 is tracked; its WAV production master remains outside Git.
 - Refined the five compact Eris prompts around wisdom, mischief, intimacy, mysticism and restraint; centred readings on one worthwhile observation and clarified playful interpretation versus supplied Chaos Engine calculations.
 - Updated the personality reference and creative evaluation guidance for conversational pacing, natural conclusions and the Phase 1.5 Pope Kael comparison.
 - Rebalanced the five Eris prompts for an active, distinctive voice, natural pacing, traditional tarot symbolism and optional creative use of supplied Chaos Engine influences; retained boundaries around certainty, visitor autonomy and artwork claims.

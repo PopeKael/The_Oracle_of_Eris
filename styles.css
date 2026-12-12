@@ -4,3 +4,17 @@
 .veil{max-width:820px;margin:18px auto 40px;padding:14px 20px;border:1px solid #a8875248;background:#120b0bb5;color:#c9b896}.veil summary{cursor:pointer;color:#d3b67d;letter-spacing:.08em}.veil div{font-size:15px;line-height:1.45}.veil p{margin:10px 0}
 
 .header-actions{display:flex;align-items:center;gap:clamp(8px,1.6vw,22px)}.header-link{background:none;border:1px solid #b7965d66;border-radius:4px;padding:9px 11px;color:#d1b77e;text-decoration:none;cursor:pointer;font:10px 'Cormorant Garamond',serif;letter-spacing:.13em;white-space:nowrap}.header-link:hover{border-color:#d0b376;color:#f0dfb8}.header-link.hidden{display:none!important}@media(max-width:700px){header{padding:0 3vw}.header-actions{gap:4px}.header-link{padding:8px 6px;font-size:8px;letter-spacing:.06em}.settings{padding:8px}}
+.audio-button{display:grid;place-items:center;width:38px;height:40px;padding:8px;border:1px solid transparent;border-radius:4px;background:none;color:#c7a76b;cursor:pointer;transition:color .2s,border-color .2s}
+.audio-button:hover,.audio-button:focus-visible,.audio-button[aria-expanded=true]{color:#f0dfb8;border-color:#b7965d66;outline:none}
+.audio-button svg{width:21px;height:21px;overflow:visible}
+.audio-button svg>path:first-child{fill:currentColor}
+.audio-button svg g,.audio-button svg #audioSlash{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.audio-popover{position:absolute;z-index:10;top:calc(100% + 10px);right:clamp(85px,10vw,130px);width:min(270px,88vw);padding:16px 18px 13px;border:1px solid #a88752;background:#140d0df5;box-shadow:0 12px 38px #000b;color:#dfcfb0}
+.audio-popover .eyebrow{margin:0;font-size:10px;letter-spacing:.16em;color:#c7a76b}
+.audio-credit{margin:3px 0 10px;color:#a99779;font:italic 15px 'Cormorant Garamond',Georgia,serif}
+.audio-popover label{display:flex;justify-content:space-between;align-items:center;margin:8px 0 2px;color:#dfcfb0;font:14px 'Cormorant Garamond',Georgia,serif}
+.audio-popover output{color:#d4b579;font-variant-numeric:tabular-nums}
+.audio-popover input[type=range]{display:block;width:100%;height:22px;margin:0;padding:0;border:0;background:transparent;accent-color:#c7a76b;cursor:pointer}
+.audio-mute{display:block;margin:8px 0 0 auto;padding:5px 10px;border:1px solid #b7965d66;border-radius:3px;background:none;color:#d4b579;font:11px 'Cormorant Garamond',Georgia,serif;letter-spacing:.1em;cursor:pointer}
+.audio-mute:hover,.audio-mute:focus-visible{border-color:#d0b376;color:#f0dfb8;outline:none}
+@media(max-width:700px){.audio-button{width:34px;height:38px;padding:6px}.audio-popover{right:84px;top:calc(100% + 8px)}}

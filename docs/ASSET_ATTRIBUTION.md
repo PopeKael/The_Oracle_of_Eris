@@ -1,5 +1,9 @@
 # Asset attribution
 
+## Soundtrack
+
+- **Behind the Veil** — music supplied by Warren for this application; artist credit: **The AI Whisperer**. The MP3 at `assets/audio/behind-the-veil.mp3` is the runtime copy. Its supplied WAV production master remains outside this repository at `D:\Downloads\Oracle of Eris.wav` and is not committed.
+
 ## 0.1.0
 
 - No external tarot artwork files were copied into this prototype. Card fronts are rendered from typographic symbols, antique-paper gradients, borders, and CSS ornament authored for this project. Card backs are CSS ornament authored for this project.

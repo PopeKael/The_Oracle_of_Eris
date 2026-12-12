@@ -12,7 +12,11 @@ External AI posts to this server's `/api/interpret`; the server uses a fixed Gro
 
 If Local or External AI fails, the browser renders an Offline fallback and identifies the actual interpreter as Offline fallback. The interface displays the provider/model of the completed reading rather than the selected mode. The collapsed Behind the Veil panel contains arithmetic, detected coincidences, selected narrative influence, provider/model and available duration/usage. It does not expose credentials, raw timing or model reasoning.
 
-No account, telemetry, cloud dependency, local model download or reading persistence is introduced. Browser storage contains only mode and local endpoint preferences. The server suppresses HTTP access logging, validates payloads, uses a fixed provider endpoint, and maps errors without returning raw provider bodies or credentials.
+No account, telemetry, cloud dependency, local model download or reading persistence is introduced. Browser storage contains mode, local endpoint and soundtrack volume/mute preferences. The server suppresses HTTP access logging, validates payloads, uses a fixed provider endpoint, and maps errors without returning raw provider bodies or credentials.
+
+## Soundtrack
+
+`soundtrack.js` owns one browser `Audio` instance for **Behind the Veil** by **The AI Whisperer**. The relative MP3 URL works both in the standalone root and Ariadne's workspace proxy. It attempts playback on page entry; when autoplay is denied, a one-shot first-interaction handler retries. Playback loops, fades in over 2.6 seconds and defaults to 35%. The speaker control changes the saved volume or mute state in browser local storage. Completed online and Offline readings lower playback smoothly to 72% of the chosen volume; a new reading restores it. `pagehide`, Return to Workshop and controlled Exit stop and reset the player. The WAV production master is retained outside the repository, not served or committed.
 
 ## Draw integrity
 

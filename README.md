@@ -14,6 +14,10 @@ Shuffle, cut, choose three face-down cards, and turn them over when ready. Posit
 
 Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 1200`, `reasoning_effort: low`, and `include_reasoning: false`. The project Python server sends requests to `https://api.groq.com/openai/v1/chat/completions`; the browser never receives the key. A successful response shows the actual provider, model, elapsed time and token usage when Groq returns it. The derived reading seed is sent as Groq's optional `seed`; it does not affect the locally completed draw.
 
+## Soundtrack
+
+**Behind the Veil** by **The AI Whisperer** plays continuously in the Oracle. Playback starts on page entry where the browser permits it, or on the first user interaction otherwise. It fades in, loops, and defaults to 35% volume. Use the speaker beside Settings to open the volume slider and mute controls. Volume and mute preferences are stored in this browser. Completed readings gently lower the music; beginning another reading restores the selected level. Leaving the Oracle stops its player. The runtime MP3 is `assets/audio/behind-the-veil.mp3`; the supplied WAV production master is kept at `D:\Downloads\Oracle of Eris.wav`, outside Git.
+
 ## Eris and the Chaos Engine
 
 `prompts/eris-identity.md`, `eris-personality.md`, `eris-interpretation.md`, `eris-conversation.md` and `eris-examples.md` are provider-independent, separately editable runtime instructions. Local AI and Groq receive all five. The final file contains originality guidance rather than sample readings, reducing the chance that a model repeats a polished example. The full character design is documented in [ERIS_PERSONALITY.md](docs/ERIS_PERSONALITY.md). The locally executed `chaos-engine.js` calculates English ordinal name values, bounded Law of Fives associations, card coincidences and a reproducible SHA-256 reading seed. It never chooses, replaces or orients cards. Names containing unsupported characters are shown as unsupported rather than assigned English values.
@@ -37,7 +41,8 @@ External readings transmit the supplied question, optional name, follow-up conte
 
 ## Project files
 
-- `index.html`, `styles.css`, `app.js`, `chaos-engine.js` — interface, session and local symbolic calculations
+- `index.html`, `styles.css`, `app.js`, `soundtrack.js`, `chaos-engine.js` — interface, session, soundtrack and local symbolic calculations
+- `assets/audio/behind-the-veil.mp3` — runtime soundtrack; WAV production master remains outside Git
 - `cards.js` — structured 78-card reference data
 - `prompts/` — modular, editable, provider-independent Eris instructions
 - `server.py`, `configure_groq_key.py`, `Configure Groq.bat` — loopback server and private credential setup
@@ -45,6 +50,8 @@ External readings transmit the supplied question, optional name, follow-up conte
 - `docs/ARCHITECTURE.md`, `docs/ASSET_ATTRIBUTION.md` — design notes and credits
 
 ## Privacy
+
+Soundtrack volume and mute are local browser preferences; they do not leave this computer.
 
 Names, questions and readings are not saved by the app. Mode and local endpoint preferences are stored in browser local storage; API credentials are not. The server suppresses request logging and never returns the key. External providers receive the supplied reading, bounded conversation and derived symbolic influences, but no raw behavioural timing. Google Fonts are an optional external font resource; installed serif fonts are used if they are unavailable.
 
