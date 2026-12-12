@@ -14,6 +14,12 @@ Shuffle, cut, choose three face-down cards, and turn them over when ready. Posit
 
 Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 1200`, `reasoning_effort: low`, and `include_reasoning: false`. The project Python server sends requests to `https://api.groq.com/openai/v1/chat/completions`; the browser never receives the key. A successful response shows the actual provider, model, elapsed time and token usage when Groq returns it. The derived reading seed is sent as Groq's optional `seed`; it does not affect the locally completed draw.
 
+## Reading chamber and interpreter status
+
+The header keeps the selected interpreter visible and opens the existing Settings panel when clicked. It reports the selected provider and model separately from the actual interpreter used for the latest completed response. Ariadne model installation and residency come from its managed catalogue; a resident model is not a promise of admission. A configured Local AI endpoint or Groq provider is labelled untested until an explicit connection test is run. No model is loaded and no external request is sent just to paint the status display. During a request, the panel shows that inference is in progress; failures identify the Offline fallback.
+
+The visitor's optional name and original question remain in a readable context panel through the card ritual and final interpretation. They stay in page memory and follow the same provider privacy rules as the reading. This version has no reading export feature.
+
 ## Soundtrack
 
 **Behind the Veil** by **The AI Whisperer** plays continuously in the Oracle. Playback starts on page entry where the browser permits it, or on the first user interaction otherwise. It fades in, loops, and defaults to 30% slider volume. The slider uses a squared gain curve (`slider fraction²`), so 30% produces 9% audio gain. Use the speaker beside Settings to open the volume slider and mute controls. Volume and mute preferences are stored in this browser; older linear-volume preferences are converted once with a square root so their actual gain is preserved. Completed readings gently lower the music; beginning another reading restores the selected level. Leaving the Oracle stops its player. The runtime MP3 is `assets/audio/behind-the-veil.mp3`; the supplied WAV production master is kept at `D:\Downloads\Oracle of Eris.wav`, outside Git.
