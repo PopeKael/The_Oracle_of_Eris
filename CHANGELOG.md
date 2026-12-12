@@ -12,6 +12,8 @@
 
 ## Unreleased
 
+- Refined the five compact Eris prompts around wisdom, mischief, intimacy, mysticism and restraint; centred readings on one worthwhile observation and clarified playful interpretation versus supplied Chaos Engine calculations.
+- Updated the personality reference and creative evaluation guidance for conversational pacing, natural conclusions and the Phase 1.5 Pope Kael comparison.
 - Rebalanced the five Eris prompts for an active, distinctive voice, natural pacing, traditional tarot symbolism and optional creative use of supplied Chaos Engine influences; retained boundaries around certainty, visitor autonomy and artwork claims.
 - Added a fixed Pope Kael three-style managed-local comparison and revised the evaluation guide to distinguish technical validation from human creative acceptance.
 

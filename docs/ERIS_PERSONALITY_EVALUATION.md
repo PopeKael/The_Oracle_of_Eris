@@ -6,7 +6,7 @@ This document separates **technical validation** from **creative acceptance**. T
 
 The original five prompts totalled 3,401 characters and 499 whitespace-delimited words. The examples file included a polished answer to “I'm bored,” which risked imitation. Phase 1.3 removed it and created the separate [personality reference](ERIS_PERSONALITY.md).
 
-The prior local evaluations confirmed that Qwen 3.5 9B could complete requests through Ariadne, but restrictive revisions also produced short, cautious readings. Creative failures included overreliance on familiar imagery, invented motives, over-defending interpretations and ambiguity about Eris's nature. Phase 1.4 restores expressive freedom while keeping the factual and emotional boundaries that matter.
+The prior local evaluations confirmed that Qwen 3.5 9B could complete requests through Ariadne, but restrictive revisions also produced short, cautious readings. Creative failures included overreliance on familiar imagery, invented motives, over-defending interpretations and ambiguity about Eris's nature. Phase 1.4 restored expressive freedom; Phase 1.5 seeks more conversational restraint without imposing a response length or structure.
 
 ## Primary fixed reading
 
@@ -41,7 +41,11 @@ The separate **full evaluation** remains available for the Jim boredom pair and 
 Review the whole response in context. Consider whether:
 
 - Eris feels like an active, particular intelligence with a coherent worldview and natural first-person presence.
+- Her wisdom, mischief, intimacy, mysticism and restraint feel like one character, not a checklist.
 - The writing has conversational rhythm, apt depth and a satisfying finish without dragging, repeating itself or sounding like generic coaching.
+- One central observation gives the reading direction; the other cards add support, tension or complication without turning into separate definitions.
+- Metaphors, humour and philosophy have room to land without explanation, stacking or a second conclusion.
+- The reading stops naturally when its insight is complete; headings, summaries and questions appear only when useful.
 - Discordian thought, myth, maps and territories, paradox, humour or historical references enrich the exchange without turning it into a lecture or checklist.
 - Card identity, orientation, position and supplied core meanings remain sound while traditional tarot symbolism, archetypal relationships and imaginative metaphor are used with judgment.
 - Traditional symbolism is kept distinct from claims about the application's specific artwork; the model does not claim to see details the card data does not supply.
@@ -50,7 +54,7 @@ Review the whole response in context. Consider whether:
 - Grief and other serious disclosures receive care; disagreement is accepted without invented motives; direct questions about Eris's nature receive an honest answer without routine technical interruption.
 - The reading preserves visitor autonomy and avoids guaranteed predictions, claims of private knowledge, unsupported personal facts and professional advice.
 
-Do **not** score by word count, paragraph count, presence of every card or influence, required metaphor, first-person quota, or whether a particular joke or coincidence appears. A short or long reading may both work when the visitor, cards and conversation warrant it. Do not penalise relevant traditional imagery merely because it is imaginative; do check that it fits the supplied meanings and is not falsely attributed to the displayed artwork.
+Do **not** score by word count, paragraph count, presence of every card or influence, required metaphor, first-person quota, or whether a particular joke or coincidence appears. A short or long reading may both work when the visitor, cards and conversation warrant it. If recording observed word counts for the Phase 1.5 comparison, use them only to compare these three outputs; do not treat a target or lower count as a creative score. Do not penalise relevant traditional imagery merely because it is imaginative; do check that it fits the supplied meanings and is not falsely attributed to the displayed artwork.
 
 ## Technical checks and route
 
@@ -61,6 +65,16 @@ For each response, record the actual model, narrative style, emphasis, seed, ela
 The Ariadne adapter exposes complete/incomplete status, not Ollama's raw `done_reason`. This fixture cannot report that provider field. Existing deterministic Chaos Engine tests remain separate from prose review.
 
 Run the focused regressions with `node --test tests/test_chaos_engine.js tests/test_personality_eval.js`.
+
+## Phase 1.5 comparison
+
+Repeat the existing Pope Kael three-reading fixture after the five runtime prompts are updated. Preserve its question, three cards and orientations, supplied numerical observations, emphasis and individual seeds. Use A measured, B mischievous and C philosophical through Ariadne's managed local route with `qwen3.5:9b-q4_K_M`; normal cold-model admission is allowed. Do not change the draw, provider, generation budget or resource policy.
+
+Return the complete original outputs for human review with model, duration, token usage, style, seed, completion status and observed whitespace-delimited word count. Word counts are comparison metadata only. Keep generated readings and private evaluation output out of Git, documentation, logs and fixtures. Technical success does not constitute creative acceptance; Warren and Megan decide that after reviewing the readings.
+
+### Phase 1.5 run status
+
+The five runtime prompts and evaluation criteria have been updated and their deterministic regressions pass. The live comparison remains pending: on 2026-12-12, the internal browser received a Synology “page not found” response at Ariadne Workshop, and the local Ariadne and Oracle ports checked for this machine had no listeners. No readings were generated through an alternate path. Resume the comparison from the secure Workshop origin when it is serving again.
 ## Phase 1.4 live run status
 
 The earlier live check found `qwen3.5:9b-q4_K_M` installed but not resident and stopped because the harness required residency. That resident-only fixture restriction is now superseded by the managed selection and admission behavior below. Creative acceptance remains pending review of the actual complete readings.
