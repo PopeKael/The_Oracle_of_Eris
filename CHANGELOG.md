@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Replaced blind Groq key entry with a masked desktop field, live count, paste-to-replace, duplicate detection and explicit Save or Cancel. Open it with `Configure Groq.bat` or the existing Python command.
+
 ## 0.2.0 — 2026-12-12
 
 - Added explicit Offline, Local AI and External AI modes; Offline remains the default.

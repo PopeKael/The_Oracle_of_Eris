@@ -17,7 +17,7 @@ Groq uses `openai/gpt-oss-120b` with temperature `0.8`, `max_completion_tokens: 
 ## Configure your own Groq key
 
 1. Create an API key in your own Groq account. Usage and any charges are governed by your account and Groq's current terms.
-2. From this project folder, run `python configure_groq_key.py` in PowerShell or Command Prompt. The key prompt hides typed characters. The script writes the key to `%APPDATA%\Oracle of Eris\private\groq.json`, outside the web-served project and Git repository. It does not print the key.
+2. Double-click **Configure Groq.bat** or run `python configure_groq_key.py` from this folder. The window requires Python with Tcl/Tk. Each character appears as `*` with a live count. **Paste from Clipboard** and Ctrl+V replace the whole field. Save is disabled for empty input, whitespace, invalid prefixes and repeated keys. Cancel or close the window to leave the existing file untouched. **Save** writes the key to `%APPDATA%\Oracle of Eris\private\groq.json`, outside the project and Git. Only the separate connection test checks whether Groq accepts it.
 3. Reload the Oracle page. The server reads the private configuration for each request. Open Settings; Groq should show as configured and the external option will become available.
 4. Select **External AI · Groq** to enable it for readings. **Test Groq connection** checks authentication and model availability using Groq's model catalog; it does not generate a completion. The app never tests automatically.
 
@@ -30,7 +30,7 @@ External readings transmit the supplied question, optional name, follow-up conte
 - `index.html`, `styles.css`, `app.js` — interface and interactions
 - `cards.js` — structured 78-card reference data
 - `prompts/` — editable Eris personality and interpretation instructions
-- `server.py`, `configure_groq_key.py` — loopback server and private credential setup
+- `server.py`, `configure_groq_key.py`, `Configure Groq.bat` — loopback server and private credential setup
 - `Start Oracle.bat`, `Stop Oracle.bat`, `wait_for_server.py`, `stop_server.py` — project-owned lifecycle
 - `docs/ARCHITECTURE.md`, `docs/ASSET_ATTRIBUTION.md` — design notes and credits
 
