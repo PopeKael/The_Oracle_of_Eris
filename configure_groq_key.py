@@ -31,7 +31,7 @@ def main():
         except FileNotFoundError:
             pass
     del key
-    print("Groq key saved privately. Restart the Oracle server to refresh configuration status.")
+    print("Groq key saved privately. Reload the Oracle page to refresh configuration status.")
 
 
 if __name__ == "__main__":
