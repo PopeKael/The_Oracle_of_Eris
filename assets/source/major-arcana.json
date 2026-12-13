@@ -1,0 +1,222 @@
+[
+  {
+    "number": 0,
+    "title": "The Fool",
+    "artwork": "Artwork/00-The-Fool.png",
+    "card": "Cards/00-The-Fool.jpg",
+    "lines": [
+      "They did tell me to look before I leapt. I did. You should have seen the view.",
+      "The dog has made a perfectly reasonable point."
+    ]
+  },
+  {
+    "number": 1,
+    "title": "The Magician",
+    "artwork": "Artwork/01-The-Magician.png",
+    "card": "Cards/01-The-Magician.jpg",
+    "lines": [
+      "I gave her four tools. She supplied the idea.",
+      "Follow those lovely golden threads. Which end do you suppose is in charge?"
+    ]
+  },
+  {
+    "number": 2,
+    "title": "The High Priestess",
+    "artwork": "Artwork/02-The-High-Priestess.png",
+    "card": "Cards/02-The-High-Priestess.jpg",
+    "lines": [
+      "The scroll can wait. What did you know before you asked?",
+      "How long have you been looking into that water? It recognised you straight away."
+    ]
+  },
+  {
+    "number": 3,
+    "title": "The Empress",
+    "artwork": "Artwork/03-The-Empress.png",
+    "card": "Cards/03-The-Empress.jpg",
+    "lines": [
+      "One apple fell out of the sky. She’s been feeding the valley ever since.",
+      "Even the most generous orchard keeps something for its roots."
+    ]
+  },
+  {
+    "number": 4,
+    "title": "The Emperor",
+    "artwork": "Artwork/04-The-Emperor.png",
+    "card": "Cards/04-The-Emperor.jpg",
+    "lines": [
+      "He built a city where a child could sleep through a storm.",
+      "Study the view from his chair. Now imagine living behind those bars."
+    ]
+  },
+  {
+    "number": 5,
+    "title": "The Hierophant",
+    "artwork": "Artwork/05-The-Hierophant.png",
+    "card": "Cards/05-The-Hierophant.jpg",
+    "lines": [
+      "I like a good tradition. Thousands of hands have worn those keys smooth.",
+      "Has anyone tried the door lately?"
+    ]
+  },
+  {
+    "number": 6,
+    "title": "The Lovers",
+    "artwork": "Artwork/06-The-Lovers.png",
+    "card": "Cards/06-The-Lovers.jpg",
+    "lines": [
+      "I put a golden apple between them. For once, nobody’s asked whose it is.",
+      "Follow the river upstream. Even here, there are two quite different places to begin."
+    ]
+  },
+  {
+    "number": 7,
+    "title": "The Chariot",
+    "artwork": "Artwork/07-The-Chariot.png",
+    "card": "Cards/07-The-Chariot.jpg",
+    "lines": [
+      "Two contrary creatures, one destination. I’d call that a small triumph of diplomacy.",
+      "Before you urge them on, you might settle which way you’re going."
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Strength",
+    "artwork": "Artwork/08-Strength.png",
+    "card": "Cards/08-Strength.jpg",
+    "lines": [
+      "She found the one place a lion can’t scratch for himself.",
+      "There’s a broken chain in that mane. Someone once had a very different idea of strength."
+    ]
+  },
+  {
+    "number": 9,
+    "title": "The Hermit",
+    "artwork": "Artwork/09-The-Hermit.png",
+    "card": "Cards/09-The-Hermit.jpg",
+    "lines": [
+      "His lamp will get you as far as the next step. I’ve always found that a civilised distance.",
+      "Look at those footprints. You could find your way back if you wanted company."
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Wheel of Fortune",
+    "artwork": "Artwork/10-Wheel-of-Fortune.png",
+    "card": "Cards/10-Wheel-of-Fortune.jpg",
+    "lines": [
+      "Try resting a finger on the hub. Rather quiet there, isn’t it?",
+      "What a splendid place to build a permanent city."
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Justice",
+    "artwork": "Artwork/11-Justice.png",
+    "card": "Cards/11-Justice.jpg",
+    "lines": [
+      "A feather and an apple weigh the same here. I do enjoy watching people check.",
+      "The verdict looks rather different from the water. Which of you was standing there?"
+    ]
+  },
+  {
+    "number": 12,
+    "title": "The Hanged Man",
+    "artwork": "Artwork/12-The-Hanged-Man.png",
+    "card": "Cards/12-The-Hanged-Man.jpg",
+    "lines": [
+      "He’s put off making a decision until the world looks different. To be fair, it does.",
+      "There. He’s the right way up. What happened to everything else?"
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Death",
+    "artwork": "Artwork/13-Death.png",
+    "card": "Cards/13-Death.jpg",
+    "lines": [
+      "The crown has found a useful occupation at last. It’s growing roses.",
+      "You can keep the crown. The season has already changed."
+    ]
+  },
+  {
+    "number": 14,
+    "title": "Temperance",
+    "artwork": "Artwork/14-Temperance.png",
+    "card": "Cards/14-Temperance.jpg",
+    "lines": [
+      "Watch the water between the cups. For a moment, it belongs to neither.",
+      "If you can tell me which cup is giving, I’ll turn the card again."
+    ]
+  },
+  {
+    "number": 15,
+    "title": "The Devil",
+    "artwork": "Artwork/15-The-Devil.png",
+    "card": "Cards/15-The-Devil.jpg",
+    "lines": [
+      "You were expecting me to hide the key. How much attention have you paid to that apple?",
+      "Ah. You’ve noticed the lock."
+    ]
+  },
+  {
+    "number": 16,
+    "title": "The Tower",
+    "artwork": "Artwork/16-The-Tower.png",
+    "card": "Cards/16-The-Tower.jpg",
+    "lines": [
+      "Everyone saw the lightning. I wonder who first noticed the crack.",
+      "Something green has been waiting a very long time for that much light."
+    ]
+  },
+  {
+    "number": 17,
+    "title": "The Star",
+    "artwork": "Artwork/17-The-Star.png",
+    "card": "Cards/17-The-Star.jpg",
+    "lines": [
+      "She’s watering the ground beside the pool. I think that tells you what she hopes for.",
+      "A little disturbance in the water can break a star into pieces. Look up."
+    ]
+  },
+  {
+    "number": 18,
+    "title": "The Moon",
+    "artwork": "Artwork/18-The-Moon.png",
+    "card": "Cards/18-The-Moon.jpg",
+    "lines": [
+      "The dog and the wolf have agreed on something. I’d give them a moment.",
+      "You can hold the moon in your claws down here. Try carrying it home."
+    ]
+  },
+  {
+    "number": 19,
+    "title": "The Sun",
+    "artwork": "Artwork/19-The-Sun.png",
+    "card": "Cards/19-The-Sun.jpg",
+    "lines": [
+      "Even the dog’s forgotten to worry about the landing.",
+      "I tucked a little night into the horse’s shadow. Where else could it go at noon?"
+    ]
+  },
+  {
+    "number": 20,
+    "title": "Judgement",
+    "artwork": "Artwork/20-Judgement.png",
+    "card": "Cards/20-Judgement.jpg",
+    "lines": [
+      "One note, and all those sleeping hearts remember the tune.",
+      "You’re quite entitled to leave the old face where you found it."
+    ]
+  },
+  {
+    "number": 21,
+    "title": "The World",
+    "artwork": "Artwork/21-The-World.png",
+    "card": "Cards/21-The-World.jpg",
+    "lines": [
+      "She’s learned the steps. Now she’s dancing.",
+      "There’s the city you left, hanging in the sky. Shall we see what’s changed?"
+    ]
+  }
+]

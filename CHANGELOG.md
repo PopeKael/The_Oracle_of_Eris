@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-13
+
+- Integrated all 22 supplied framed Major Arcana JPEGs without altering their source appearance; added a central 78-card runtime asset manifest and reserved suit directories with illustrated placeholders for the 56 Minor Arcana.
+- Replaced every ritual card back with the supplied Veil of Eris and preserved reversed orientation on the complete card face. Kept orientation in reading payloads and accessible card names while removing orientation and arcana labels from card faces.
+- Added a dismissible enlarged card viewer and an optional, lazy-loaded Major Arcana Deck Gallery with manual 180-degree rotation; neither action starts a reading or makes an AI request.
+- Retained original archives and artwork source files outside the runtime asset folders; excluded supplied ZIP archives from Git. Documented artwork provenance, source preservation and asset extension paths.
+- Tuned card sizing and gallery layout for wide desktop displays while keeping smaller screens responsive.
+
 ## 0.3.0 — 2026-12-12
 
 - Added five modular, provider-independent Eris prompt resources shared by Local AI and Groq.

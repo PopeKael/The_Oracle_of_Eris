@@ -19,7 +19,7 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_SETTINGS = {"temperature": 0.8, "max_completion_tokens": 1200, "reasoning_effort": "low", "include_reasoning": False}
-USER_AGENT = "TheOracleOfEris/0.3.0 (+https://github.com/PopeKael/The_Oracle_of_Eris)"
+USER_AGENT = "TheOracleOfEris/0.4.0 (+https://github.com/PopeKael/The_Oracle_of_Eris)"
 SERVER = None
 
 
@@ -168,7 +168,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Oracle-Of-Eris", "0.3.0")
+        self.send_header("X-Oracle-Of-Eris", "0.4.0")
         super().end_headers()
 
     def send_json(self, status, value):

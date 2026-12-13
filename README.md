@@ -1,4 +1,4 @@
-# The Oracle of Eris
+# The Oracle of Eris · 0.4.0
 
 ![Three burgundy and gold tarot cards under an arc of stars](docs/reading-table.svg)
 
@@ -7,6 +7,12 @@
 I read a story about tarot in Thailand and wondered how hard it would be to build an AI tarot reader. By the end of the day, the Goddess of Discord had her own bloody theme music.
 
 **The Oracle of Eris** is a three-card reading room that runs on your computer. You shuffle, cut and choose the cards. Eris offers a reading. If she gets a bit carried away, ask her how she arrived at that conclusion.
+
+## Illustrated deck and gallery
+
+The Oracle uses the 22 supplied framed Major Arcana JPEGs at `assets/cards/major-arcana/` and the supplied Veil of Eris back at `assets/cards/card-back.png`. Reversed draws rotate the complete face image by 180 degrees; orientation remains available to interpretation and assistive technology. Click a revealed card again to inspect it at a larger size. **Deck Gallery** opens the completed Major Arcana artwork without starting a reading or calling an AI provider. Gallery images load as needed and can be rotated in the viewer.
+
+The 56 Minor Arcana retain functional, deck-styled placeholder faces. `asset-manifest.js` lists a path (or `null` placeholder) for every card. Add future images under `assets/cards/minor-arcana/{cups,swords,wands,pentacles}/` and update that manifest. Supplied archives and source artwork remain preserved separately from runtime files; archives are excluded from Git. See [artwork attribution](docs/ASSET_ATTRIBUTION.md).
 
 [Download the project ZIP](https://github.com/PopeKael/The_Oracle_of_Eris/archive/refs/heads/main.zip) · [User guide](docs/USER_GUIDE.md) · [Wazza’s Garage on Discord](https://discord.gg/PFENZwaqZy)
 
@@ -38,7 +44,7 @@ The [Chaos Engine](docs/CHAOS_ENGINE.md) looks for coincidences in the spread an
 
 Her actual Law of Fives calculations are visible under **Behind the Veil**. If the arithmetic fails, the fifth attempt gets filed under divine intervention. You may draw your own conclusions about the rigour of the exercise.
 
-The illustrated deck is a work in progress. The app currently uses symbolic card faces. Readings are for reflection and entertainment. You remain in charge of your decisions.
+Readings are for reflection and entertainment. You remain in charge of your decisions.
 
 ## Credits and acknowledgements
 

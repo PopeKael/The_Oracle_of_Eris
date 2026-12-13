@@ -39,3 +39,8 @@ node_modules/
 ~$*
 .DS_Store
 Thumbs.db
+
+# Supplied source archives and extraction scratch files
+/assets/*.zip
+/assets/**/.extracting/
+/assets/**/*.part

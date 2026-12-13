@@ -1,6 +1,6 @@
-# Architecture · 0.3.0
+# Architecture · 0.4.0
 
-The app is plain HTML, CSS and JavaScript served by the project's Python standard-library server, bound only to `127.0.0.1:8755`. The launcher requires the `X-Oracle-Of-Eris: 0.3.0` identity header and page title before opening the HTTP URL. Project shutdown uses an authenticated loopback request and only stops the server process that created its per-run token.
+The app is plain HTML, CSS and JavaScript served by the project's Python standard-library server, bound only to `127.0.0.1:8755`. The launcher requires the `X-Oracle-Of-Eris: 0.4.0` identity header and page title before opening the HTTP URL. Project shutdown uses an authenticated loopback request and only stops the server process that created its per-run token.
 
 `cards.js` owns the 78-card reference data, including immutable numeric ranks. The browser owns shuffle, selection and orientation using `crypto.getRandomValues`, rejection sampling and Fisher–Yates. `chaos-engine.js` has no path to the deck selection functions; it receives the completed draw only. Its SHA-256 seed is derived from reading events, local timing deltas, the supplied name/cards and independent cryptographic entropy. It selects narrative emphasis and computes bounded symbolic observations. It cannot select, substitute or orient a card.
 
@@ -15,6 +15,12 @@ The header keeps selected provider/model status separate from the actual interpr
 The optional visitor name and original question are rendered as a persistent, visually subordinate context panel from the start of the ritual through the final interpretation. Values use text nodes and remain in page memory; the app has no reading export feature.
 
 No account, telemetry, cloud dependency, local model download or reading persistence is introduced. Browser storage contains mode, local endpoint and soundtrack volume/mute preferences. The server suppresses HTTP access logging, validates payloads, uses a fixed provider endpoint, and maps errors without returning raw provider bodies or credentials.
+
+## Illustrated card assets
+
+`asset-manifest.js` is the single runtime map for all 78 `cards.js` IDs. Major Arcana point to the supplied framed JPEGs; Minor Arcana map to `null` until their artwork is supplied and then use the styled, local placeholder when an image is missing. The reserved suit directories are `assets/cards/minor-arcana/{cups,swords,wands,pentacles}/`. All URLs are relative to the app root and therefore work in standalone and Ariadne workspace proxy routes.
+
+The revealed card face is one complete supplied image. Reversed cards rotate that full image 180 degrees; internal orientation remains in the draw payload and accessible label. The card viewer and optional Deck Gallery load finished fronts only when needed. Opening, enlarging or rotating gallery art does not start a reading or invoke a provider. Original extracted illustrations, framed originals, prompts and metadata are retained under `assets/source/major-arcana/`, separate from runtime copies; the supplied source archives remain unchanged and ignored by Git.
 
 ## Soundtrack
 
