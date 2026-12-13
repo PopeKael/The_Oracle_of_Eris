@@ -6,13 +6,15 @@
 
 ## Cards and references
 
-## Phase 2.0 · The Illustrated Oracle · 0.4.0
+## Phase 2 · The Complete Illustrated Oracle · 0.5.0
 
 - **Major Arcana framed cards** — original artwork and card designs supplied by Warren Gerdes (Pope Kael), The AI Whisperer. The preserved source JPEGs are under `assets/source/major-arcana/framed-cards/`; runtime copies are under `assets/cards/major-arcana/`. The files are byte-for-byte copies from the supplied card archive; each is 1080 × 1920.
 - **Major Arcana illustrations and prompts** — the source PNG illustrations (941 × 1672), illustration prompts, and About document are preserved under `assets/source/major-arcana/` and in the unchanged, Git-ignored source archive.
 - **The Veil of Eris** — universal reversible card back supplied by Warren; the original `assets/The-Veil-of-Eris.png` is preserved unchanged. A runtime copy is at `assets/cards/card-back.png`.
-- Original source archives remain in `assets/` and are excluded from Git. Original illustrations and framed cards are preserved separately from runtime copies; the readable metadata index is `assets/source/major-arcana.json`. Do not edit supplied originals. Future Minor Arcana files belong under `assets/cards/minor-arcana/{cups,swords,wands,pentacles}/` and should be registered in `asset-manifest.js`.
-- No artwork is yet supplied for the 56 Minor Arcana. Their runtime faces are generated placeholders styled to match the new deck.
+- Original Major Arcana archives remain in `assets/` and are excluded from Git. Their extracted original illustrations and framed cards are preserved separately under `assets/source/major-arcana/`; the readable metadata index is `assets/source/major-arcana.json`. Do not edit supplied originals.
+- **Minor Arcana framed cards** — all 56 supplied suit cards (Ace through King) are preserved unchanged in their original rank archives under `assets/` and copied byte-for-byte to `assets/cards/minor-arcana/{swords,pentacles,wands,cups}/`. Each runtime card is 1080 × 1920. The Five archive’s `Palette-study.md` identifies the earthier palette pass; its four finished Five JPEGs are the only supplied completed Five fronts and are used for the deck.
+- All supplied ZIP files are retained unchanged on the workstation and excluded from Git. Three nested ZIP entries were verified byte-identical to their top-level archives and were not treated as additional artwork sets. Runtime files contain only the 78 finished framed JPEGs and universal card back; unframed illustrations, prompts, comparison pages and archives are not shipped as runtime assets.
+- The deterministic visual fixture at `tests/card-artwork-fixture.html` uses the production asset manifest to inspect every card upright and reversed. The automated card-asset checks confirm a one-to-one match, suit assignment, 1080 × 1920 dimensions and byte equality with each source archive front.
 
 ## 0.1.0
 

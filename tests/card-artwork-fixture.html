@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130b0b">
+  <title>Oracle of Eris · Artwork Fixture</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    body{padding:24px;background:#100a0a;color:#ead9b5}
+    .fixture{max-width:1500px;margin:auto}
+    .fixture header{height:auto;min-height:0;display:flex;gap:16px;flex-wrap:wrap;padding:14px 0;background:none;border:0}
+    .fixture h1{font-size:32px}.fixture-status{flex-basis:100%;color:#d7c59e;font:16px 'Cormorant Garamond',Georgia,serif}
+    .fixture-group{margin:28px 0}.fixture-group h2{font-size:27px;border-bottom:1px solid #c7a76b44;padding-bottom:8px}
+    .fixture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px}
+    .fixture-card{margin:0;color:#ead9b5;text-align:center;font:15px 'Cormorant Garamond',Georgia,serif}
+    .fixture-card img{display:block;width:100%;aspect-ratio:9/16;object-fit:fill;box-shadow:0 8px 24px #0009}
+    .fixture-card img.reversed{transform:rotate(180deg)}
+    .fixture-card figcaption{padding-top:7px}.fixture-card.failed img{outline:2px solid #d36b60}
+    .fixture button{padding:10px 15px;border:1px solid #b7965d66;background:#201415;color:#eddcb6;cursor:pointer}
+    @media(max-width:600px){body{padding:12px}.fixture-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+  </style>
+</head>
+<body>
+<main class="fixture">
+  <h1>Deterministic 78-card artwork fixture</h1>
+  <p>Offline visual check of the production manifest and card-face rotation. No shuffle, reading, or AI request is made. Scroll through the full page to load all lazy images, then toggle orientation.</p>
+  <header>
+    <button type="button" id="toggleOrientation" aria-pressed="false">Show all faces reversed</button>
+    <button type="button" id="resetOrientation">Show all faces upright</button>
+    <output id="fixtureStatus" class="fixture-status" role="status" aria-live="polite">Checking card map…</output>
+  </header>
+  <div id="fixtureDeck"></div>
+</main>
+<script src="../cards.js"></script>
+<script src="../asset-manifest.js"></script>
+<script src="card-artwork-fixture.js"></script>
+</body>
+</html>

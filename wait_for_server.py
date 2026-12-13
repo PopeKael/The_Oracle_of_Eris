@@ -9,7 +9,7 @@ OPENER = build_opener(ProxyHandler({}))
 def ready() -> bool:
     try:
         with OPENER.open(URL, timeout=0.8) as response:
-            if response.headers.get("X-Oracle-Of-Eris") != "0.4.0":
+            if response.headers.get("X-Oracle-Of-Eris") != "0.5.0":
                 return False
             body = response.read().decode("utf-8", errors="replace")
             return "<title>The Oracle of Eris</title>" in body

@@ -42,5 +42,6 @@ Thumbs.db
 
 # Supplied source archives and extraction scratch files
 /assets/*.zip
+/assets/**/*.zip
 /assets/**/.extracting/
 /assets/**/*.part

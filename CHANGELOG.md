@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-13
+
+- Completed the illustrated deck with 56 supplied Minor Arcana framed JPEGs, mapped one-to-one to the existing suit and rank records; the approved earthier Five fronts are used.
+- Extended the Deck Gallery to all 78 cards in the requested Major Arcana and suit / element groups, ordered Ace through King. Gallery faces load lazily and open in the enlarged, reversible viewer.
+- Removed symbol placeholder faces from the live card renderer. Added deterministic 78-face mapping, file-dimension, source-archive hash and orientation checks, plus an offline visual fixture covering all upright and reversed faces.
+- Kept supplied archives unchanged and Git-ignored; runtime files are exact copies of the finished JPEG cards.
+
 ## 0.4.0 — 2026-12-13
 
 - Integrated all 22 supplied framed Major Arcana JPEGs without altering their source appearance; added a central 78-card runtime asset manifest and reserved suit directories with illustrated placeholders for the 56 Minor Arcana.

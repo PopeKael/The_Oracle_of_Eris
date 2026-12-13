@@ -1,4 +1,4 @@
-# The Oracle of Eris · 0.4.0
+# The Oracle of Eris · 0.5.0
 
 ![Three burgundy and gold tarot cards under an arc of stars](docs/reading-table.svg)
 
@@ -8,11 +8,11 @@ I read a story about tarot in Thailand and wondered how hard it would be to buil
 
 **The Oracle of Eris** is a three-card reading room that runs on your computer. You shuffle, cut and choose the cards. Eris offers a reading. If she gets a bit carried away, ask her how she arrived at that conclusion.
 
-## Illustrated deck and gallery
+## Complete illustrated deck and gallery
 
-The Oracle uses the 22 supplied framed Major Arcana JPEGs at `assets/cards/major-arcana/` and the supplied Veil of Eris back at `assets/cards/card-back.png`. Reversed draws rotate the complete face image by 180 degrees; orientation remains available to interpretation and assistive technology. Click a revealed card again to inspect it at a larger size. **Deck Gallery** opens the completed Major Arcana artwork without starting a reading or calling an AI provider. Gallery images load as needed and can be rotated in the viewer.
+All 78 cards use the supplied finished 1080 × 1920 JPEG artwork: 22 Major Arcana and 14 cards in each Minor Arcana suit. The Deck Gallery groups Major Arcana, Swords / Air, Pentacles / Earth, Wands / Fire and Cups / Water; each suit follows Ace through King. Artwork loads as needed. Open any revealed or gallery card to inspect it larger and rotate the whole face by 180 degrees. Reversed orientation remains part of the draw supplied to interpretation.
 
-The 56 Minor Arcana retain functional, deck-styled placeholder faces. `asset-manifest.js` lists a path (or `null` placeholder) for every card. Add future images under `assets/cards/minor-arcana/{cups,swords,wands,pentacles}/` and update that manifest. Supplied archives and source artwork remain preserved separately from runtime files; archives are excluded from Git. See [artwork attribution](docs/ASSET_ATTRIBUTION.md).
+The Minor Arcana Fives use the supplied earthier palette set. All original artwork archives remain unchanged under `assets/` and are excluded from Git; only the runtime card fronts and card back are included. `asset-manifest.js` maps existing card records to their image files. The offline deterministic face fixture is `tests/card-artwork-fixture.html`. See [artwork attribution](docs/ASSET_ATTRIBUTION.md).
 
 [Download the project ZIP](https://github.com/PopeKael/The_Oracle_of_Eris/archive/refs/heads/main.zip) · [User guide](docs/USER_GUIDE.md) · [Wazza’s Garage on Discord](https://discord.gg/PFENZwaqZy)
 

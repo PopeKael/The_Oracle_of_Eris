@@ -1,3 +1,3 @@
-# Swords artwork
+# Swords · Air
 
-Reserved runtime artwork directory for this Minor Arcana suit. Until supplied artwork is added and mapped in sset-manifest.js, cards use the built-in illustrated placeholder face.
+This runtime directory contains the 14 finished framed JPEG cards for the Swords suit, ordered Ace through King and mapped in `asset-manifest.js`. The supplied ZIP archives remain unchanged in `assets/` and are excluded from Git.
