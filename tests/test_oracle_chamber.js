@@ -54,3 +54,8 @@ test('chamber markup and styles retain the interpreter controls, reading context
   assert.match(app, /questionRow\.classList\.toggle\('hidden', !context\.question\)/);
 });
 
+test('pending spread cards do not intercept remaining card choices', () => {
+  assert.match(app, /spread\.classList\.add\('selecting'\)/);
+  assert.match(css, /\.spread\.selecting \.position\s*\{\s*pointer-events:\s*none\s*\}/);
+  assert.match(app, /spread\.classList\.remove\('selecting'\)/);
+});
