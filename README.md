@@ -1,4 +1,4 @@
-# The Oracle of Eris · 0.5.0
+# The Oracle of Eris · 0.6.0
 
 ![Three burgundy and gold tarot cards under an arc of stars](docs/reading-table.svg)
 
@@ -19,11 +19,13 @@ The Minor Arcana Fives use the supplied earthier palette set. All original artwo
 ## Your first reading
 
 1. Install [Python 3](https://www.python.org/downloads/) with the `python` command available. Use Python 3.9 or later.
-2. Extract the ZIP. On Windows, double-click **Start Oracle.bat** in the extracted folder. The launcher verifies the Oracle server and opens [the reading room](http://127.0.0.1:8755/).
+2. Extract the ZIP. On Windows, double-click **Start Oracle.bat** (or the desktop shortcut) in the extracted folder. The launcher verifies the Oracle server, opens [the reading room](http://127.0.0.1:8755/) and adds the Mercury icon to the Windows notification area. Its menu can open the page, stop the standalone Oracle server or exit and stop it. Re-launching Start Oracle opens another reading-room tab without adding a duplicate tray icon.
 3. Leave **Offline** selected. A name and question are optional. Try *“What am I still doing out of habit?”*
 4. Shuffle, cut and pick three cards. Turn each one over for Past, Present and Future. Open **Behind the Veil** afterwards to see the calculations and which interpreter answered.
 
-Double-click **Stop Oracle.bat** when you finish. Closing the browser tab leaves the server running. Alternatively, from the project folder run `python server.py` (or `python3 server.py`), open the reading room and press Ctrl+C in the terminal to stop it.
+Use **Stop standalone Oracle server** in the tray menu or double-click **Stop Oracle.bat** to stop a server started by the independent launcher. **Exit Oracle and stop server** also removes its tray icon. If Ariadne Workshop started the running Oracle, its controls manage that server; the independent launcher leaves it alone. Closing a browser tab leaves the server running. Alternatively, from the project folder run `python server.py` (or `python3 server.py`), open the reading room and press Ctrl+C in the terminal to stop it.
+
+The browser tab displays the matching SVG favicon. `OracleTray.cs` and **Build Oracle Launcher.bat** are included to rebuild the Windows tray application with the .NET Framework 4.x compiler.
 
 ## Who reads the cards?
 

@@ -8,18 +8,21 @@ from time import monotonic
 import json
 import mimetypes
 import os
+import sys
 from secrets import compare_digest, token_urlsafe
 from threading import Thread
+from version import APP_VERSION
 
 ROOT = Path(__file__).resolve().parent
 PID_FILE = ROOT / ".oracle-server.pid"
 TOKEN_FILE = ROOT / ".oracle-server.token"
+OWNER_FILE = ROOT / ".oracle-server-owner"
 CONFIG_FILE = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming")) / "Oracle of Eris" / "private" / "groq.json"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_SETTINGS = {"temperature": 0.8, "max_completion_tokens": 1200, "reasoning_effort": "low", "include_reasoning": False}
-USER_AGENT = "TheOracleOfEris/0.5.0 (+https://github.com/PopeKael/The_Oracle_of_Eris)"
+USER_AGENT = f"TheOracleOfEris/{APP_VERSION} (+https://github.com/PopeKael/The_Oracle_of_Eris)"
 SERVER = None
 
 
@@ -168,7 +171,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Oracle-Of-Eris", "0.5.0")
+        self.send_header("X-Oracle-Of-Eris", APP_VERSION)
         super().end_headers()
 
     def send_json(self, status, value):
@@ -253,9 +256,16 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", 8755), Handler)
     SERVER = server
+    standalone = "--standalone" in sys.argv[1:]
+    try:
+        OWNER_FILE.unlink()
+    except FileNotFoundError:
+        pass
     token = token_urlsafe(32)
     TOKEN_FILE.write_text(token, encoding="ascii")
     PID_FILE.write_text(str(os.getpid()), encoding="ascii")
+    if standalone:
+        OWNER_FILE.write_text(str(os.getpid()), encoding="ascii")
     print("The Oracle of Eris is at http://127.0.0.1:8755/")
     try:
         server.serve_forever()
@@ -271,5 +281,10 @@ if __name__ == "__main__":
         try:
             if TOKEN_FILE.read_text(encoding="ascii").strip() == token:
                 TOKEN_FILE.unlink()
+        except FileNotFoundError:
+            pass
+        try:
+            if OWNER_FILE.read_text(encoding="ascii").strip() == str(os.getpid()):
+                OWNER_FILE.unlink()
         except FileNotFoundError:
             pass

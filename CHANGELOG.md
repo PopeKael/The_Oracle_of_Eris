@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-12-13
+
+- Added a custom antique-brass Mercury sigil as the browser favicon and multi-resolution Windows icon.
+- Added a Windows notification-area launcher executable, built from the included .NET Framework Windows Forms source. Its menu opens the Oracle, stops only the standalone-owned server, or stops it and exits; duplicate launches reuse the existing tray host.
+- Centralized the project server identity version and corrected shutdown verification to match the current server identity.
+
 ## 0.5.0 — 2026-12-13
 
 - Completed the illustrated deck with 56 supplied Minor Arcana framed JPEGs, mapped one-to-one to the existing suit and rank records; the approved earthier Five fronts are used.

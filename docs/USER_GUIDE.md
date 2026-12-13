@@ -2,6 +2,12 @@
 
 [Back to the quick start](../README.md)
 
+## Windows standalone launcher
+
+Double-click `Start Oracle.bat` or the desktop shortcut to start or reopen the Oracle. It verifies the project identity before opening the browser and keeps one Mercury icon in the Windows notification area. Right-click the icon for **Open Oracle**, **Stop standalone Oracle server**, and **Exit Oracle and stop server**. Stopping the standalone server leaves the tray launcher available; starting or opening again uses the same tray icon. The standalone `Stop Oracle.bat` stops only servers started by this launcher and leaves the tray launcher running if present. When Ariadne Workshop owns the Oracle, use its controls to stop it; the independent launcher will not stop it. Closing a browser tab does not stop the server. Exit stops the Oracle server and removes its tray icon; close the browser tab separately.
+
+The desktop shortcut targets `Oracle of Eris Launcher.exe` and uses `assets/oracle-of-eris.ico`; `Start Oracle.bat` opens that same launcher. The browser tab uses `assets/oracle-of-eris.svg` (with the ICO as its fallback). `OracleTray.cs` and `Build Oracle Launcher.bat` let you rebuild the tray application with the .NET Framework 4.x compiler.
+
 ## Reading and AI modes
 
 Shuffle, cut, choose three face-down cards, and turn them over when ready. Positions are Past, Present and Future. Shuffling, selection and orientation happen locally; an AI provider cannot select or replace cards.

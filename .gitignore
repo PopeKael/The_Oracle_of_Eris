@@ -36,6 +36,7 @@ node_modules/
 *.temp
 .oracle-server.pid
 .oracle-server.token
+.oracle-server-owner
 ~$*
 .DS_Store
 Thumbs.db

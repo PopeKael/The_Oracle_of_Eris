@@ -1,3 +1,4 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-python "%~dp0stop_server.py"
+python.exe "%~dp0stop_server.py" --standalone-only

@@ -1,5 +1,9 @@
 # Asset attribution
 
+## Project icon · 0.6.0
+
+- **Oracle of Eris Mercury medallion** — original project artwork created for this release in SVG and multi-resolution ICO formats. It uses the Oracle's existing Mercury sigil, mahogany and antique-brass palette; no third-party artwork or font glyph is embedded. The Windows launcher source and prebuilt executable use this ICO for the standalone notification-area icon.
+
 ## Soundtrack
 
 - **Behind the Veil** by **The AI Whisperer** was created with [Suno](https://suno.com/) and supplied by Warren for the Oracle. The runtime track is [the MP3](../assets/audio/behind-the-veil.mp3). The WAV master stays outside the repository.
