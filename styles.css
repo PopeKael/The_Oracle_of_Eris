@@ -151,5 +151,10 @@ dialog{max-height:90vh;overflow:auto}.modal-head h2{font-size:36px}.close{font-s
 
 .placeholder-face.rotated{transform:rotate(180deg)}
 
-/* Pending spread cards must not intercept a click on an unchosen card. */
-.spread.selecting .position{pointer-events:none}
+/* Choice cards use separate grid hit areas; their artwork tilt never creates overlap. */
+.table.selecting{height:clamp(390px,46vh,560px);min-height:390px}
+.spread.selecting{display:grid;grid-template-columns:repeat(var(--choice-columns,6),minmax(0,1fr));grid-template-rows:repeat(var(--choice-rows,2),minmax(0,1fr));align-items:center;justify-items:center;gap:4px;padding:8px 2.5%}
+.spread.selecting .position{display:none!important}
+.spread.selecting .choice.selected-choice{visibility:hidden;pointer-events:none}
+.spread.selecting .choice{position:relative!important;left:auto!important;top:auto!important;transform:rotate(var(--choice-tilt,0deg))!important;z-index:auto!important;width:clamp(96px,7vw,128px)!important;height:auto!important;aspect-ratio:9/16}
+@media(max-width:900px){.spread.selecting .choice{width:clamp(58px,8vw,78px)!important}}

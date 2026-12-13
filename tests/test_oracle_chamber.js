@@ -54,8 +54,12 @@ test('chamber markup and styles retain the interpreter controls, reading context
   assert.match(app, /questionRow\.classList\.toggle\('hidden', !context\.question\)/);
 });
 
-test('pending spread cards do not intercept remaining card choices', () => {
+test('choice cards have independent hit areas until all three are chosen', () => {
   assert.match(app, /spread\.classList\.add\('selecting'\)/);
-  assert.match(css, /\.spread\.selecting \.position\s*\{\s*pointer-events:\s*none\s*\}/);
-  assert.match(app, /spread\.classList\.remove\('selecting'\)/);
+  assert.match(css, /\.spread\.selecting\s*\{[^}]*display:\s*grid/s);
+  assert.match(css, /\.spread\.selecting \.choice\s*\{[^}]*position:\s*relative/s);
+  assert.match(css, /\.choice\.selected-choice\s*\{[^}]*visibility:\s*hidden/s);
+  assert.match(app, /picked\.length < 3/);
+  const revealStage = app.indexOf("spread.classList.remove('selecting')");
+  assert.ok(revealStage >= 0 && app.indexOf('renderSelected();', revealStage) > revealStage, 'position cards should be added after selection ends');
 });
